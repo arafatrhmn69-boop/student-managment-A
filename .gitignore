@@ -1,0 +1,13 @@
+# Runtime data — created automatically on the first request
+/database/
+/uploads/
+
+# Local environment overrides
+.env
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
