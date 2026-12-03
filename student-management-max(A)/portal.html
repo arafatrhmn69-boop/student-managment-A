@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student &amp; Teacher Portal — Meridian Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-theme-default="light">
+
+<!-- ================= AUTH ================= -->
+<div id="authScreen" class="auth-shell">
+  <aside class="auth-aside">
+    <div>
+      <a class="brand mb-4 d-inline-flex" href="index.html">
+        <span class="brand-mark" style="border-color:#F6F1E7;color:#F6F1E7">M</span>
+        <span class="brand-name text-white">Meridian Institute
+          <span class="brand-sub d-block" style="color:#8E887C">Technology &amp; Management</span></span>
+      </a>
+      <p class="kicker mt-4" style="color:#F0A24A">Academic year 2025–26 · Term 4</p>
+      <h1>The register, <em style="color:#F0A24A;font-style:italic">opened up</em>.</h1>
+      <p style="color:#A8A296;max-width:44ch">One login for attendance, marks, fees and circulars — the same entries the registrar keeps, in real time.</p>
+      <ul>
+        <li><i class="bi bi-check2"></i> Attendance marked period by period, with caution notices at 75%</li>
+        <li><i class="bi bi-check2"></i> Marks entered once, graded and published automatically</li>
+        <li><i class="bi bi-check2"></i> Printable ID card, marksheet and fee receipts</li>
+      </ul>
+    </div>
+    <div class="position-relative">
+      <hr class="rule-h" style="background:rgba(255,255,255,.15)">
+      <p class="quote mb-3">“Discipline recorded is opportunity measured.”</p>
+      <div class="d-flex gap-4 small-cap" style="color:#8E887C">
+        <span>Est. 1962</span><span>Pune, India</span><span>NAAC A+</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <p class="kicker mb-2">Portal access</p>
+          <h2 class="h-sec" style="font-size:1.9rem">Sign in to your ledger</h2>
+        </div>
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+
+      <div class="ledger-tabs" role="tablist">
+        <button class="ledger-tab active" id="tabStudent" data-auth-tab="student" type="button" role="tab">Student login</button>
+        <button class="ledger-tab" id="tabTeacher" data-auth-tab="teacher" type="button" role="tab">Teacher login</button>
+      </div>
+
+      <!-- Student form -->
+      <form class="panel p-4" id="studentForm" data-auth-pane="student" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="sRoll">Roll number</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input class="form-control tnum" id="sRoll" value="MIT/24/1187" autocomplete="username"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="sPin">Portal PIN</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input class="form-control" id="sPin" type="password" value="demo123" autocomplete="current-password"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <label class="d-flex gap-2 align-items-center small" style="color:var(--muted)"><input type="checkbox" checked> Keep me signed in</label>
+          <a href="index.html#notices" class="small" style="color:var(--accent)">Forgot PIN?</a>
+        </div>
+        <button class="btn btn-ink w-100 justify-content-center" type="submit">Enter student dashboard <i class="bi bi-arrow-right"></i></button>
+        <div class="demo-note"><b>Student demo:</b> MIT/24/1187 · PIN demo123 — any value works in this static preview.</div>
+      </form>
+
+      <!-- Teacher form -->
+      <form class="panel p-4 d-none" id="teacherForm" data-auth-pane="teacher" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="tId">Staff ID</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-person-workspace"></i></span>
+            <input class="form-control tnum" id="tId" value="MIT-T-042" autocomplete="username"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="tPin">Portal PIN</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input class="form-control" id="tPin" type="password" value="demo123" autocomplete="current-password"></div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <label class="d-flex gap-2 align-items-center small" style="color:var(--muted)"><input type="checkbox" checked> Keep me signed in</label>
+          <a href="index.html#notices" class="small" style="color:var(--accent)">Forgot PIN?</a>
+        </div>
+        <button class="btn btn-ink w-100 justify-content-center" type="submit">Enter teacher dashboard <i class="bi bi-arrow-right"></i></button>
+        <div class="demo-note"><b>Teacher demo:</b> MIT-T-042 · PIN demo123 — any value works in this static preview.</div>
+      </form>
+
+      <p class="small mt-4 mb-0" style="color:var(--muted)">
+        Need the registrar? <a href="admin.html" style="color:var(--accent);font-weight:600">Open the Admin console →</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashScreen" class="d-none">
+  <div class="dash-topbar no-print">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Meridian Portal<span class="brand-sub d-block">Term 4 · 2025–26</span></span>
+    </a>
+    <span class="chip chip-l ms-1" id="roleChip">Student</span>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <span class="small-cap d-none d-md-inline" id="clockTop">—</span>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+      <button class="btn btn-line btn-sm" data-signout><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sign out</span></button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- ===== TEACHER ===== -->
+    <section id="teacherDash" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <p class="kicker mb-2">Teacher dashboard · Dept. of Computer Science</p>
+          <h1 class="dash-title">Good morning, <span id="tName">Dr. Nandita Sen</span></h1>
+          <p class="mb-0" style="color:var(--muted);font-size:.9rem">Staff ID MIT-T-042 · 4 classes today · First period 09:00, Block C-204</p>
+        </div>
+        <div class="d-flex gap-2 no-print">
+          <button class="btn btn-line btn-sm" data-toast="Attendance sheet saved to the registrar's register."><i class="bi bi-check2-all"></i> Save session</button>
+          <button class="btn btn-ink btn-sm" data-print="#teacherSheet"><i class="bi bi-printer"></i> Print sheet</button>
+        </div>
+      </div>
+
+      <div class="pill-nav no-print" id="teacherPills">
+        <button class="active" data-pane="t-attendance" type="button">Daily attendance</button>
+        <button data-pane="t-marks" type="button">Exam marks entry</button>
+        <button data-pane="t-routine" type="button">Weekly routine</button>
+      </div>
+
+      <!-- Attendance sheet -->
+      <div id="t-attendance" data-pane-body>
+        <div class="panel" id="teacherSheet">
+          <div class="panel-head">
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <div><span class="small-cap d-block">Subject</span>
+                <select class="form-select form-select-sm" style="min-width:230px">
+                  <option>CS-301 · Data Structures &amp; Algorithms</option>
+                  <option>CS-303 · Database Management Systems</option>
+                  <option>CS-305 · Operating Systems</option>
+                </select></div>
+              <div><span class="small-cap d-block">Date</span>
+                <input class="form-control form-control-sm tnum" type="date" id="attDate" value="2026-03-12"></div>
+              <div><span class="small-cap d-block">Section</span>
+                <select class="form-select form-select-sm"><option>CSE-A · Semester 5</option><option>CSE-B · Semester 5</option></select></div>
+            </div>
+            <div class="d-flex gap-2 no-print">
+              <button class="filter-chip" type="button" id="allPresent">Mark all present</button>
+              <button class="btn btn-ochre btn-sm" type="button" data-toast="10 of 10 students marked · sheet submitted at the registrar.">Submit sheet</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr>
+                <th style="width:150px">Roll no.</th><th>Student name</th><th style="width:88px">Year</th>
+                <th style="width:250px">Status</th><th style="width:200px" class="no-print">Remark</th>
+              </tr></thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-head border-top" style="border-bottom:0">
+            <div class="d-flex gap-4 align-items-center flex-wrap">
+              <span class="small-cap">Present <b class="tnum" id="cPresent" style="color:var(--green);font-size:1rem">0</b></span>
+              <span class="small-cap">Absent <b class="tnum" id="cAbsent" style="color:var(--red);font-size:1rem">0</b></span>
+              <span class="small-cap">Late <b class="tnum" id="cLate" style="color:var(--accent);font-size:1rem">0</b></span>
+              <div style="min-width:180px" class="d-none d-md-block">
+                <div class="small-cap mb-1">Session turnout <b class="tnum" id="cPct" style="color:var(--ink)">0%</b></div>
+                <div class="progress-rule"><span id="cBar" style="width:0%"></span></div>
+              </div>
+            </div>
+            <span class="small-cap">Signature · Dr. Nandita Sen</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marks entry -->
+      <div id="t-marks" data-pane-body class="d-none">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>CS-301 · End-semester examination — marks entry</h3>
+              <span class="small-cap">Theory /70 · Internal /30 · Auto-graded to a 10-point scale</span></div>
+            <div class="d-flex gap-2 no-print">
+              <button class="filter-chip" type="button" data-toast="Draft saved locally.">Save draft</button>
+              <button class="btn btn-ochre btn-sm" type="button" data-toast="Marks published to 10 student dashboards.">Publish results</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr>
+                <th>Roll no.</th><th>Student</th><th style="width:110px">Theory /70</th>
+                <th style="width:110px">Internal /30</th><th style="width:90px">Total</th>
+                <th style="width:80px">Grade</th><th style="width:140px" class="no-print">Result</th>
+              </tr></thead>
+              <tbody id="marksBody"></tbody>
+              <tfoot><tr style="background:var(--paper-2)">
+                <td colspan="4" class="small-cap">Class average</td>
+                <td class="num tnum" id="avgTotal">—</td>
+                <td>—</td>
+                <td class="small-cap no-print">Pass marks 40</td>
+              </tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Routine -->
+      <div id="t-routine" data-pane-body class="d-none">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Weekly class routine · Semester 5, CSE-A</h3>
+              <span class="small-cap">Effective 12 January 2026 · today's periods are shaded</span></div>
+            <span class="chip chip-n">18 periods / week</span>
+          </div>
+          <div class="panel-body table-wrap">
+            <div class="routine" id="routineGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT ===== -->
+    <section id="studentDash" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <p class="kicker mb-2">Student dashboard · B.Tech CSE, Semester 5</p>
+          <h1 class="dash-title">Aarav Deshpande</h1>
+          <p class="mb-0" style="color:var(--muted);font-size:.9rem">Roll MIT/24/1187 · Section CSE-A · Guardian: Shilpa Deshpande · Hostel Block D</p>
+        </div>
+        <div class="d-flex gap-2 no-print">
+          <button class="btn btn-line btn-sm" data-toast="Fee receipt sent to aarav.d@meridian.edu"><i class="bi bi-envelope"></i> Email receipt</button>
+          <button class="btn btn-ink btn-sm" id="printMark"><i class="bi bi-printer"></i> Print marksheet</button>
+        </div>
+      </div>
+
+      <div class="pill-nav no-print" id="studentPills">
+        <button class="active" data-pane="s-id" type="button">ID card</button>
+        <button data-pane="s-attendance" type="button">Attendance</button>
+        <button data-pane="s-results" type="button">Exam results</button>
+        <button data-pane="s-fees" type="button">Fees</button>
+        <button data-pane="s-notices" type="button">Notices</button>
+      </div>
+
+      <!-- ID card -->
+      <div id="s-id" data-pane-body>
+        <div class="grid-id">
+          <div>
+            <div class="id-card print-area" id="idCard">
+              <div class="id-head">
+                <span class="brand-mark">M</span>
+                <div><b>Meridian Institute</b><span>Technology &amp; Management · Est. 1962</span></div>
+              </div>
+              <div class="id-photo-row">
+                <div class="id-photo">AD</div>
+                <div>
+                  <p class="id-name">Aarav Deshpande</p>
+                  <span class="chip chip-p mt-1">Valid · Term 4</span>
+                  <div class="small-cap mt-2" style="letter-spacing:.12em">Student identity card</div>
+                </div>
+              </div>
+              <div class="id-fields">
+                <div class="id-field"><span>Roll number</span><b class="tnum">MIT/24/1187</b></div>
+                <div class="id-field"><span>Programme</span><b>B.Tech CSE</b></div>
+                <div class="id-field"><span>Semester</span><b class="tnum">5 · Section A</b></div>
+                <div class="id-field"><span>Blood group</span><b>B+</b></div>
+                <div class="id-field"><span>Valid till</span><b class="tnum">30 Jun 2027</b></div>
+                <div class="id-field"><span>Library no.</span><b class="tnum">LIB-04412</b></div>
+              </div>
+              <div class="id-foot">
+                <div><span class="small-cap d-block">Principal</span><b style="font-family:var(--font-display)">Dr. R. K. Vaidya</b></div>
+                <canvas class="qr" id="qrCanvas" width="116" height="116" aria-label="Verification code"></canvas>
+              </div>
+              <div class="id-strip">If found · +91 20 4455 1962 · registrar@meridian.edu</div>
+            </div>
+            <div class="d-flex gap-2 mt-3 no-print">
+              <button class="btn btn-ink btn-sm flex-grow-1 justify-content-center" data-print="#idCard"><i class="bi bi-printer"></i> Print ID card</button>
+              <button class="btn btn-line btn-sm" data-toast="Digital ID sent to your registered email."><i class="bi bi-download"></i></button>
+            </div>
+          </div>
+
+          <div class="d-grid gap-3">
+            <div class="panel">
+              <div class="panel-head"><h3>Enrolment summary</h3><span class="chip chip-n">Term 4</span></div>
+              <div class="panel-body grid-3">
+                <div class="ring-card">
+                  <div class="ring" style="--p:92.4;--ring-color:var(--green)"><div class="text-center"><b class="tnum">92%</b><small>Overall</small></div></div>
+                  <div><span class="small-cap d-block">Attendance</span><b style="font-family:var(--font-display);font-size:1.05rem">Excellent standing</b>
+                    <p class="mb-0 small" style="color:var(--muted)">46 of 50 periods attended</p></div>
+                </div>
+                <div>
+                  <span class="small-cap d-block mb-2">Credit progress</span>
+                  <div class="d-flex justify-content-between small mb-1"><span>Completed</span><b class="tnum">104 / 160</b></div>
+                  <div class="progress-rule mb-3"><span style="width:65%"></span></div>
+                  <div class="d-flex justify-content-between small mb-1"><span>Term GPA</span><b class="tnum">8.7 / 10</b></div>
+                  <div class="progress-rule"><span style="width:87%;background:var(--green)"></span></div>
+                </div>
+                <div>
+                  <span class="small-cap d-block mb-2">Next up</span>
+                  <div class="d-flex gap-2 mb-2"><i class="bi bi-clock" style="color:var(--accent)"></i><span class="small"><b>CS-303 lab</b><br>Today 11:00 · C-Lab 2</span></div>
+                  <div class="d-flex gap-2"><i class="bi bi-cash-coin" style="color:var(--red)"></i><span class="small"><b>₹24,000 due</b><br>Instalment 3 · 18 Mar</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Attendance history · last 10 periods</h3>
+                <span class="small-cap">Minimum required 75%</span></div>
+              <div class="table-wrap">
+                <table class="table-ledger">
+                  <thead><tr><th>Date</th><th>Period</th><th>Subject</th><th>Faculty</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="tnum">12 Mar 2026</td><td class="tnum">1</td><td>CS-301 Data Structures</td><td>Dr. N. Sen</td><td><span class="chip chip-p">Present</span></td></tr>
+                    <tr><td class="tnum">12 Mar 2026</td><td class="tnum">3</td><td>CS-305 Operating Systems</td><td>Prof. A. Kulkarni</td><td><span class="chip chip-p">Present</span></td></tr>
+                    <tr><td class="tnum">11 Mar 2026</td><td class="tnum">2</td><td>MA-201 Discrete Maths</td><td>Dr. P. Bhatt</td><td><span class="chip chip-l">Late</span></td></tr>
+                    <tr><td class="tnum">11 Mar 2026</td><td class="tnum">4</td><td>CS-307 Software Eng.</td><td>Prof. R. Iyer</td><td><span class="chip chip-p">Present</span></td></tr>
+                    <tr><td class="tnum">10 Mar 2026</td><td class="tnum">1</td><td>CS-303 Database Systems</td><td>Dr. N. Sen</td><td><span class="chip chip-a">Absent</span></td></tr>
+                    <tr><td class="tnum">09 Mar 2026</td><td class="tnum">5</td><td>CS-3L1 Laboratory</td><td>Mr. V. Ghosh</td><td><span class="chip chip-p">Present</span></td></tr>
+                    <tr><td class="tnum">07 Mar 2026</td><td class="tnum">2</td><td>CS-301 Data Structures</td><td>Dr. N. Sen</td><td><span class="chip chip-p">Present</span></td></tr>
+                    <tr><td class="tnum">06 Mar 2026</td><td class="tnum">3</td><td>MA-201 Discrete Maths</td><td>Dr. P. Bhatt</td><td><span class="chip chip-p">Present</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance -->
+      <div id="s-attendance" data-pane-body class="d-none">
+        <div class="grid-3 mb-3">
+          <div class="panel p-3"><div class="ring-card">
+            <div class="ring" style="--p:92.4;--ring-color:var(--green)"><div class="text-center"><b class="tnum">92%</b><small>Overall</small></div></div>
+            <div><b style="font-family:var(--font-display)">46 / 50</b><p class="small mb-0" style="color:var(--muted)">Periods attended this term</p></div>
+          </div></div>
+          <div class="panel p-3"><div class="ring-card">
+            <div class="ring" style="--p:88;--ring-color:var(--accent)"><div class="text-center"><b class="tnum">88%</b><small>Semester</small></div></div>
+            <div><b style="font-family:var(--font-display)">Semester 5</b><p class="small mb-0" style="color:var(--muted)">4 absence · 1 late arrival</p></div>
+          </div></div>
+          <div class="panel p-3"><div class="ring-card">
+            <div class="ring" style="--p:96;--ring-color:var(--green)"><div class="text-center"><b class="tnum">96%</b><small>Laboratory</small></div></div>
+            <div><b style="font-family:var(--font-display)">CS-3L1 Lab</b><p class="small mb-0" style="color:var(--muted)">Eligible for end-term</p></div>
+          </div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Monthly attendance</h3><span class="small-cap">2025–26</span></div>
+            <div class="panel-body d-grid gap-3">
+              <div><div class="d-flex justify-content-between small mb-1"><span>October</span><b class="tnum">94%</b></div><div class="progress-rule"><span style="width:94%;background:var(--green)"></span></div></div>
+              <div><div class="d-flex justify-content-between small mb-1"><span>November</span><b class="tnum">91%</b></div><div class="progress-rule"><span style="width:91%;background:var(--green)"></span></div></div>
+              <div><div class="d-flex justify-content-between small mb-1"><span>December</span><b class="tnum">86%</b></div><div class="progress-rule"><span style="width:86%"></span></div></div>
+              <div><div class="d-flex justify-content-between small mb-1"><span>January</span><b class="tnum">93%</b></div><div class="progress-rule"><span style="width:93%;background:var(--green)"></span></div></div>
+              <div><div class="d-flex justify-content-between small mb-1"><span>February</span><b class="tnum">95%</b></div><div class="progress-rule"><span style="width:95%;background:var(--green)"></span></div></div>
+              <div><div class="d-flex justify-content-between small mb-1"><span>March (to date)</span><b class="tnum">92%</b></div><div class="progress-rule"><span style="width:92%;background:var(--green)"></span></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Subject-wise standing</h3>
+              <button class="btn btn-line btn-xs no-print" data-toast="Attendance statement generated."><i class="bi bi-download"></i> Statement</button></div>
+            <div class="table-wrap">
+              <table class="table-ledger">
+                <thead><tr><th>Code</th><th>Subject</th><th>Held</th><th>Attended</th><th>%</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="tnum">CS-301</td><td>Data Structures</td><td class="tnum">10</td><td class="tnum">10</td><td class="num tnum">100</td><td><span class="chip chip-p">Clear</span></td></tr>
+                  <tr><td class="tnum">CS-303</td><td>Database Systems</td><td class="tnum">10</td><td class="tnum">9</td><td class="num tnum">90</td><td><span class="chip chip-p">Clear</span></td></tr>
+                  <tr><td class="tnum">CS-305</td><td>Operating Systems</td><td class="tnum">8</td><td class="tnum">7</td><td class="num tnum">88</td><td><span class="chip chip-p">Clear</span></td></tr>
+                  <tr><td class="tnum">CS-307</td><td>Software Engineering</td><td class="tnum">8</td><td class="tnum">8</td><td class="num tnum">100</td><td><span class="chip chip-p">Clear</span></td></tr>
+                  <tr><td class="tnum">MA-201</td><td>Discrete Mathematics</td><td class="tnum">8</td><td class="tnum">7</td><td class="num tnum">88</td><td><span class="chip chip-p">Clear</span></td></tr>
+                  <tr><td class="tnum">CS-3L1</td><td>Laboratory</td><td class="tnum">6</td><td class="tnum">6</td><td class="num tnum">100</td><td><span class="chip chip-p">Clear</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="s-results" data-pane-body class="d-none">
+        <div class="panel print-area" id="marksheet">
+          <div class="panel-head">
+            <div class="d-flex gap-3 align-items-center">
+              <span class="brand-mark" style="width:44px;height:44px">M</span>
+              <div><h3 class="mb-0">Statement of Marks · End-semester 2026</h3>
+                <span class="small-cap">Meridian Institute of Technology &amp; Management · Semester 5, B.Tech CSE</span></div>
+            </div>
+            <div class="d-flex gap-2 align-items-center no-print">
+              <span class="chip chip-n">Provisional</span>
+              <button class="btn btn-ink btn-sm" data-print="#marksheet"><i class="bi bi-printer"></i> Print</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="grid-3 mb-4 pb-3" style="border-bottom:1px solid var(--rule)">
+              <div class="id-field"><span>Candidate</span><b>Aarav Mahesh Deshpande</b></div>
+              <div class="id-field"><span>Roll number</span><b class="tnum">MIT/24/1187</b></div>
+              <div class="id-field"><span>Examination</span><b class="tnum">ES-2026 / Round 1</b></div>
+              <div class="id-field"><span>Programme</span><b>B.Tech Computer Science</b></div>
+              <div class="id-field"><span>Seat number</span><b class="tnum">CSE5-0447</b></div>
+              <div class="id-field"><span>Result date</span><b class="tnum">28 March 2026</b></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table-ledger">
+                <thead><tr>
+                  <th>Subject code</th><th>Subject name</th><th style="width:80px">Max</th>
+                  <th style="width:90px">Theory</th><th style="width:90px">Internal</th>
+                  <th style="width:80px">Total</th><th style="width:80px">Grade</th><th style="width:90px">Result</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="tnum">CS-301</td><td>Data Structures &amp; Algorithms</td><td class="tnum">100</td><td class="num tnum">62</td><td class="num tnum">27</td><td class="num tnum">89</td><td><span class="grade-badge grade-a">A+</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                  <tr><td class="tnum">CS-303</td><td>Database Management Systems</td><td class="tnum">100</td><td class="num tnum">58</td><td class="num tnum">26</td><td class="num tnum">84</td><td><span class="grade-badge grade-a">A</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                  <tr><td class="tnum">CS-305</td><td>Operating Systems</td><td class="tnum">100</td><td class="num tnum">54</td><td class="num tnum">24</td><td class="num tnum">78</td><td><span class="grade-badge grade-b">B+</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                  <tr><td class="tnum">CS-307</td><td>Software Engineering</td><td class="tnum">100</td><td class="num tnum">61</td><td class="num tnum">28</td><td class="num tnum">89</td><td><span class="grade-badge grade-a">A+</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                  <tr><td class="tnum">MA-201</td><td>Discrete Mathematics</td><td class="tnum">100</td><td class="num tnum">47</td><td class="num tnum">22</td><td class="num tnum">69</td><td><span class="grade-badge grade-b">B</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                  <tr><td class="tnum">CS-3L1</td><td>Laboratory &amp; Practical</td><td class="tnum">100</td><td class="num tnum">74</td><td class="num tnum">25</td><td class="num tnum">99</td><td><span class="grade-badge grade-a">O</span></td><td><span class="chip chip-p">Pass</span></td></tr>
+                </tbody>
+                <tfoot><tr style="background:var(--paper-2)">
+                  <td colspan="5" class="small-cap">Aggregate · 500 maximum</td>
+                  <td class="num tnum">508</td><td class="num tnum">8.7</td><td class="small-cap">SGPA</td>
+                </tr></tfoot>
+              </table>
+            </div>
+
+            <div class="grid-3 mt-4 pt-3" style="border-top:1px solid var(--rule)">
+              <div class="id-field"><span>Result</span><b style="color:var(--green)">PASSED · First class with distinction</b></div>
+              <div class="id-field"><span>Rank in section</span><b class="tnum">4 of 62</b></div>
+              <div class="id-field"><span>Verified by</span><b>Controller of Examinations</b></div>
+            </div>
+            <p class="small mt-3 mb-0" style="color:var(--muted)">This is a computer-generated statement produced by the static UI template. Grades follow the institute's 10-point scale (O ≥ 90, A+ ≥ 80, A ≥ 70, B+ ≥ 60, B ≥ 50, below 40 is a fail).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fees -->
+      <div id="s-fees" data-pane-body class="d-none">
+        <div class="grid-id">
+          <div class="d-grid gap-3">
+            <div class="panel panel-accent">
+              <div class="panel-body">
+                <span class="small-cap d-block">Tuition fee · B.Tech CSE · 2025–26</span>
+                <div class="stat-num tnum mt-2" style="font-size:2.6rem">₹1,08,000</div>
+                <div class="d-flex justify-content-between small mt-3 mb-1"><span>Paid</span><b class="tnum" style="color:var(--green)">₹84,000</b></div>
+                <div class="progress-rule mb-3"><span style="width:78%;background:var(--green)"></span></div>
+                <div class="d-flex justify-content-between small mb-1"><span>Outstanding</span><b class="tnum" style="color:var(--red)">₹24,000</b></div>
+                <div class="progress-rule"><span style="width:22%;background:var(--red)"></span></div>
+                <div class="demo-note mb-0"><b>Due 18 March 2026.</b> The late-fee waiver is applied automatically inside the term window.</div>
+              </div>
+            </div>
+            <div class="panel p-3">
+              <span class="small-cap d-block mb-2">Payment methods</span>
+              <div class="d-grid gap-2 small">
+                <div class="d-flex gap-2"><i class="bi bi-credit-card" style="color:var(--accent)"></i> UPI / net banking via the institute gateway</div>
+                <div class="d-flex gap-2"><i class="bi bi-building" style="color:var(--accent)"></i> Accounts office, Block A · 10:00–16:00</div>
+                <div class="d-flex gap-2"><i class="bi bi-file-earmark-text" style="color:var(--accent)"></i> Demand draft in favour of “Meridian Institute”</div>
+              </div>
+              <button class="btn btn-ochre w-100 justify-content-center mt-3" data-toast="₹24,000 payment request created — demo only.">Pay ₹24,000 now</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Fee ledger</h3><span class="small-cap">Account MIT/24/1187 · all amounts in INR</span></div>
+              <button class="btn btn-line btn-sm no-print" data-toast="Fee statement emailed to your registered address."><i class="bi bi-envelope"></i> Statement</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table-ledger">
+                <thead><tr><th>Receipt</th><th>Description</th><th>Due date</th><th>Amount</th><th>Paid on</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="tnum">RC-2025-1187</td><td>Instalment 1 · Tuition</td><td class="tnum">15 Jul 2025</td><td class="num tnum">₹42,000</td><td class="tnum">12 Jul 2025</td><td><span class="chip chip-paid">Paid</span></td></tr>
+                  <tr><td class="tnum">RC-2026-0331</td><td>Instalment 2 · Tuition</td><td class="tnum">10 Jan 2026</td><td class="num tnum">₹42,000</td><td class="tnum">05 Jan 2026</td><td><span class="chip chip-paid">Paid</span></td></tr>
+                  <tr><td class="tnum">—</td><td>Instalment 3 · Tuition</td><td class="tnum">18 Mar 2026</td><td class="num tnum">₹24,000</td><td>—</td><td><span class="chip chip-due">Due</span></td></tr>
+                  <tr><td class="tnum">—</td><td>Examination form · 6 papers</td><td class="tnum">24 Mar 2026</td><td class="num tnum">₹450</td><td>—</td><td><span class="chip chip-due">Due</span></td></tr>
+                  <tr><td class="tnum">RC-2025-0902</td><td>Library &amp; laboratory deposit</td><td class="tnum">01 Aug 2025</td><td class="num tnum">₹5,000</td><td class="tnum">01 Aug 2025</td><td><span class="chip chip-paid">Paid</span></td></tr>
+                  <tr><td class="tnum">RC-2026-0118</td><td>Hostel Block D · Term 3</td><td class="tnum">05 Jan 2026</td><td class="num tnum">₹18,500</td><td class="tnum">04 Jan 2026</td><td><span class="chip chip-paid">Paid</span></td></tr>
+                  <tr><td class="tnum">RC-2025-0774</td><td>Transport · Route 4 (partial)</td><td class="tnum">10 Oct 2025</td><td class="num tnum">₹9,250</td><td class="tnum">11 Oct 2025</td><td><span class="chip chip-part">Part paid</span></td></tr>
+                </tbody>
+                <tfoot><tr style="background:var(--paper-2)">
+                  <td colspan="3" class="small-cap">Total settled · ₹1,16,750 of ₹1,41,200</td>
+                  <td class="num tnum">₹1,41,200</td><td colspan="2" class="small-cap">Balance ₹24,450</td>
+                </tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notices -->
+      <div id="s-notices" data-pane-body class="d-none">
+        <div class="grid-id">
+          <div class="panel panel-accent">
+            <div class="panel-body">
+              <span class="small-cap d-block mb-2">Addressed to you</span>
+              <h3 style="font-size:1.15rem">Caution notice · attendance below 75% in CS-303</h3>
+              <p class="small" style="color:var(--muted)">Issued 10 March 2026 by the Class Advisor. Your attendance in CS-303 stood at 70% for the fortnight; two consecutive absences will restrict your examination eligibility.</p>
+              <div class="d-flex gap-2"><button class="btn btn-ink btn-sm" data-toast="Acknowledged — the class advisor has been notified.">Acknowledge</button>
+                <button class="btn btn-line btn-sm" data-toast="Opening CS-303 attendance detail (demo).">View detail</button></div>
+            </div>
+          </div>
+
+          <div class="bulletin">
+            <div class="bulletin-row" style="grid-template-columns:88px 132px minmax(0,1fr) auto;background:var(--paper-2)">
+              <span class="small-cap">Date</span><span class="small-cap">Category</span><span class="small-cap">Circular</span><span class="small-cap no-print">Action</span>
+            </div>
+            <div class="bulletin-row">
+              <div class="bulletin-date"><b class="tnum">12</b><span>Mar</span></div>
+              <div><span class="tag tag-acad">Academic</span></div>
+              <div><div class="bulletin-title">End-semester form filling open until 24 March</div>
+                <div class="bulletin-sub">Examination Cell · six papers · ₹450</div></div>
+              <div class="b-action no-print"><button class="btn btn-line btn-xs" data-toast="Form added to your application list.">Apply</button></div>
+            </div>
+            <div class="bulletin-row">
+              <div class="bulletin-date"><b class="tnum">11</b><span>Mar</span></div>
+              <div><span class="tag tag-event">Event</span></div>
+              <div><div class="bulletin-title">Tech Fair 2026 — register your team of four</div>
+                <div class="bulletin-sub">Innovation Cell · Main Auditorium</div></div>
+              <div class="b-action no-print"><button class="btn btn-line btn-xs" data-toast="Team registration opened (demo).">Register</button></div>
+            </div>
+            <div class="bulletin-row">
+              <div class="bulletin-date"><b class="tnum">10</b><span>Mar</span></div>
+              <div><span class="tag tag-urgent">Urgent</span></div>
+              <div><div class="bulletin-title">Term 4 fee window extended to 18 March</div>
+                <div class="bulletin-sub">Accounts Office · late fee waived</div></div>
+              <div class="b-action no-print"><button class="btn btn-line btn-xs" data-toast="Redirecting to the fee ledger (demo).">Pay</button></div>
+            </div>
+            <div class="bulletin-row">
+              <div class="bulletin-date"><b class="tnum">08</b><span>Mar</span></div>
+              <div><span class="tag tag-admin">Admin</span></div>
+              <div><div class="bulletin-title">Two library volumes due before the recess</div>
+                <div class="bulletin-sub">Central Library · renew online</div></div>
+              <div class="b-action no-print"><button class="btn btn-line btn-xs" data-toast="Renewed until 2 April (demo).">Renew</button></div>
+            </div>
+            <div class="bulletin-row">
+              <div class="bulletin-date"><b class="tnum">05</b><span>Mar</span></div>
+              <div><span class="tag tag-event">Event</span></div>
+              <div><div class="bulletin-title">Sports meet trials — athletics board notice</div>
+                <div class="bulletin-sub">North Ground · 07:00 AM</div></div>
+              <div class="b-action no-print"><button class="btn btn-line btn-xs" data-toast="Interest recorded (demo).">Join</button></div>
+            </div>
+            <div class="bulletin-foot"><span class="tnum">5 unread of 128 circulars</span>
+              <a href="admin.html" class="small-cap no-print">All circulars in Admin →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+<script>
+(function () {
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const { toast } = window.MITM;
+
+  /* ---------- auth tabs ---------- */
+  $$('[data-auth-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.authTab;
+      $$('[data-auth-tab]').forEach(t => t.classList.toggle('active', t === tab));
+      $$('[data-auth-pane]').forEach(p => p.classList.toggle('d-none', p.dataset.authPane !== key));
+    });
+  });
+  if (location.hash === '#teacher') $('#tabTeacher').click();
+
+  /* ---------- login ---------- */
+  const auth = $('#authScreen'), dash = $('#dashScreen');
+  function enter(role) {
+    auth.classList.add('d-none');
+    dash.classList.remove('d-none');
+    $('#roleChip').textContent = role === 'teacher' ? 'Teacher · CSE' : 'Student · CSE Sem 5';
+    $('#teacherDash').classList.toggle('d-none', role !== 'teacher');
+    $('#studentDash').classList.toggle('d-none', role !== 'student');
+    window.scrollTo(0, 0);
+    toast(role === 'teacher' ? 'Signed in as Dr. Nandita Sen · MIT-T-042' : 'Signed in as Aarav Deshpande · MIT/24/1187');
+    setTimeout(() => { animateRings(); }, 120);
+  }
+  $('#studentForm').addEventListener('submit', e => { e.preventDefault(); enter('student'); });
+  $('#teacherForm').addEventListener('submit', e => { e.preventDefault(); enter('teacher'); });
+  $('[data-signout]').addEventListener('click', () => {
+    dash.classList.add('d-none'); auth.classList.remove('d-none'); window.scrollTo(0, 0);
+    toast('Signed out of the Meridian portal.');
+  });
+
+  /* ---------- pane switching ---------- */
+  $$('.pill-nav').forEach(nav => {
+    $$('button', nav).forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('button', nav).forEach(b => b.classList.toggle('active', b === btn));
+        const scope = nav.parentElement;
+        $$('[data-pane-body]', scope).forEach(p => p.classList.toggle('d-none', p.id !== btn.dataset.pane));
+        if (btn.dataset.pane === 's-id') setTimeout(drawQR, 60);
+        animateRings();
+      });
+    });
+  });
+
+  /* ---------- teacher: roster ---------- */
+  const roster = [
+    ['MIT/24/1187','Aarav Deshpande','2024','P'], ['MIT/24/1192','Ishita Rao','2024','P'],
+    ['MIT/24/1203','Kabir Menon','2024','L'],   ['MIT/24/1211','Ananya Iyer','2024','P'],
+    ['MIT/24/1224','Rohan Bhatt','2024','A'],   ['MIT/24/1230','Meera Kulkarni','2024','P'],
+    ['MIT/24/1248','Vihaan Sharma','2024','P'], ['MIT/24/1255','Sana Qureshi','2024','P'],
+    ['MIT/24/1261','Aditya Nair','2024','P'],   ['MIT/24/1277','Tara Fernandes','2024','P']
+  ];
+  const stateMap = { P:'Present', A:'Absent', L:'Late' };
+  const chipMap  = { P:'chip-p',  A:'chip-a',  L:'chip-l' };
+  const body = $('#rosterBody');
+  if (body) {
+    body.innerHTML = roster.map(([roll, name, year, st]) => `
+      <tr>
+        <td class="tnum">${roll}</td>
+        <td><div class="d-flex gap-2 align-items-center"><span class="avatar">${name.split(' ').map(w=>w[0]).join('')}</span><b>${name}</b></div></td>
+        <td class="tnum">${year}</td>
+        <td><div class="d-flex gap-1 no-print" data-status>
+          ${['P','A','L'].map(s => `<button type="button" class="filter-chip ${s===st?'active':''}" data-s="${s}">${stateMap[s]}</button>`).join('')}
+        </div><span class="chip ${chipMap[st]} d-none d-print-inline">${stateMap[st]}</span></td>
+        <td class="no-print"><input class="form-control form-control-sm" placeholder="Optional remark"></td>
+      </tr>`).join('');
+
+    const tally = () => {
+      let p = 0, a = 0, l = 0;
+      $$('#rosterBody [data-status]').forEach(g => {
+        const s = $('button.active', g)?.dataset.s;
+        if (s === 'P') p++; else if (s === 'A') a++; else if (s === 'L') l++;
+      });
+      $('#cPresent').textContent = p; $('#cAbsent').textContent = a; $('#cLate').textContent = l;
+      const pct = roster.length ? Math.round((p / roster.length) * 100) : 0;
+      $('#cPct').textContent = pct + '%';
+      $('#cBar').style.width = pct + '%';
+    };
+    body.addEventListener('click', e => {
+      const btn = e.target.closest('[data-s]'); if (!btn) return;
+      $$('button', btn.parentElement).forEach(b => b.classList.toggle('active', b === btn));
+      tally();
+    });
+    $('#allPresent').addEventListener('click', () => {
+      $$('#rosterBody [data-status]').forEach(g => $$('button', g).forEach(b => b.classList.toggle('active', b.dataset.s === 'P')));
+      tally(); toast('All 10 students marked present.');
+    });
+    tally();
+  }
+
+  /* ---------- teacher: marks entry ---------- */
+  const marks = [
+    ['MIT/24/1187','Aarav Deshpande',62,27], ['MIT/24/1192','Ishita Rao',58,26],
+    ['MIT/24/1203','Kabir Menon',44,21],     ['MIT/24/1211','Ananya Iyer',66,29],
+    ['MIT/24/1224','Rohan Bhatt',31,18],     ['MIT/24/1230','Meera Kulkarni',57,25],
+    ['MIT/24/1248','Vihaan Sharma',49,23],   ['MIT/24/1255','Sana Qureshi',63,28],
+    ['MIT/24/1261','Aditya Nair',52,24],     ['MIT/24/1277','Tara Fernandes',60,27]
+  ];
+  const gradeOf = t => t >= 90 ? ['O','grade-a'] : t >= 80 ? ['A+','grade-a'] : t >= 70 ? ['A','grade-a']
+                    : t >= 60 ? ['B+','grade-b'] : t >= 50 ? ['B','grade-c'] : t >= 40 ? ['C','grade-c'] : ['F','grade-f'];
+  const mBody = $('#marksBody');
+  if (mBody) {
+    mBody.innerHTML = marks.map(([roll, name, th, it]) => `
+      <tr data-roll="${roll}">
+        <td class="tnum">${roll}</td><td><b>${name}</b></td>
+        <td><input class="form-control marks-input" type="number" min="0" max="70" value="${th}" data-th></td>
+        <td><input class="form-control marks-input" type="number" min="0" max="30" value="${it}" data-it></td>
+        <td class="num tnum" data-total>0</td>
+        <td data-grade></td>
+        <td data-result class="no-print"></td>
+      </tr>`).join('');
+
+    const recalc = () => {
+      let sum = 0;
+      $$('#marksBody tr').forEach(tr => {
+        const th = Math.min(70, Math.max(0, +$('[data-th]', tr).value || 0));
+        const it = Math.min(30, Math.max(0, +$('[data-it]', tr).value || 0));
+        const total = th + it; sum += total;
+        const [g, cls] = gradeOf(total);
+        $('[data-total]', tr).textContent = total;
+        $('[data-grade]', tr).innerHTML = `<span class="grade-badge ${cls}">${g}</span>`;
+        $('[data-result]', tr).innerHTML = total >= 40
+          ? '<span class="chip chip-p">Pass</span>' : '<span class="chip chip-a">Fail</span>';
+      });
+      const n = $$('#marksBody tr').length;
+      $('#avgTotal').textContent = n ? (sum / n).toFixed(1) : '—';
+    };
+    mBody.addEventListener('input', recalc);
+    recalc();
+  }
+
+  /* ---------- teacher: routine ---------- */
+  const grid = $('#routineGrid');
+  if (grid) {
+    const days = ['Mon','Tue','Wed','Thu','Fri'];
+    const slots = [
+      ['09:00','09:50'], ['09:50','10:40'], ['10:55','11:45'],
+      ['11:45','12:35'], ['14:00','14:50'], ['14:50','15:40']
+    ];
+    const plan = {
+      '09:00': ['CS-301|C-204','—','CS-301|C-204','—','CS-301|C-204'],
+      '09:50': ['—','CS-303|C-206','—','CS-303|C-206','—'],
+      '10:55': ['CS-305|C-204','—','MA-201|C-110','—','CS-305|C-204'],
+      '11:45': ['CS-3L1|C-Lab 2','CS-3L1|C-Lab 2','—','CS-307|C-206','—'],
+      '14:00': ['—','CS-301|C-204','—','CS-301|C-204','—'],
+      '14:50': ['CS-307|C-206','—','CS-303|C-206','—','Mentor|C-112']
+    };
+    const todayIdx = new Date().getDay();            // 0 Sun … 6 Sat
+    const todayCol = (todayIdx >= 1 && todayIdx <= 5) ? todayIdx - 1 : -1;
+    let html = '<div class="r-head">Time</div>' + days.map((d, i) =>
+      `<div class="r-head" style="${i === todayCol ? 'color:var(--accent)' : ''}">${d}${i === todayCol ? ' · today' : ''}</div>`).join('');
+    slots.forEach(([s, e]) => {
+      html += `<div class="r-time">${s}<br><span style="color:var(--muted);font-weight:400">${e}</span></div>`;
+      days.forEach((d, i) => {
+        const val = plan[s][i];
+        const cls = i === todayCol ? 'today' : '';
+        html += val === '—'
+          ? `<div class="${cls} r-free">Free</div>`
+          : `<div class="${cls} r-class"><b>${val.split('|')[0]}</b><span>${val.split('|')[1]}</span></div>`;
+      });
+    });
+    grid.innerHTML = html;
+  }
+
+  /* ---------- rings ---------- */
+  function animateRings() {
+    $$('.ring').forEach(r => {
+      const p = r.style.getPropertyValue('--p');
+      r.style.setProperty('--p', 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => r.style.setProperty('--p', p)));
+    });
+  }
+
+  /* ---------- pseudo QR ---------- */
+  function drawQR() {
+    const c = $('#qrCanvas'); if (!c) return;
+    const ctx = c.getContext('2d'); const n = 116; const cell = n / 11;
+    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, n, n);
+    ctx.fillStyle = '#10192B';
+    let seed = 1187;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) {
+      const finder = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7);
+      if (finder) continue;
+      if (rnd() > 0.52) ctx.fillRect(x * cell, y * cell, cell, cell);
+    }
+    const finder = (ox, oy) => {
+      ctx.fillStyle = '#10192B'; ctx.fillRect(ox * cell, oy * cell, 3 * cell, 3 * cell);
+      ctx.fillStyle = '#FFFDF8'; ctx.fillRect((ox + .7) * cell, (oy + .7) * cell, 1.6 * cell, 1.6 * cell);
+      ctx.fillStyle = '#10192B'; ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, cell, cell);
+    };
+    finder(0, 0); finder(8, 0); finder(0, 8);
+  }
+
+  /* ---------- print + clock ---------- */
+  $('#printMark')?.addEventListener('click', () => window.MITM.printTarget('#marksheet'));
+  const clock = () => {
+    const el = $('#clockTop'); if (!el) return;
+    el.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' IST';
+  };
+  clock(); setInterval(clock, 30000);
+
+  drawQR();
+})();
+</script>
+</body>
+</html>

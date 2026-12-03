@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Institute of Technology &amp; Management — Registrar's Office</title>
+<meta name="description" content="Meridian Institute of Technology & Management, Pune. Admissions, notices, programmes and the student & teacher portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-theme-default="light">
+
+<!-- ================= NAV ================= -->
+<header class="site-nav">
+  <div class="container-fluid px-3 px-lg-4 d-flex align-items-center" style="height:100%">
+    <div class="nav-inner w-100">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Meridian Institute
+          <span class="brand-sub d-block">Technology &amp; Management · Est. 1962</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#notices">Notices</a>
+        <a href="#courses">Programmes</a>
+        <a href="#campus">Campus</a>
+        <a href="#portals">Portals</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+        <a class="btn btn-line btn-sm d-none d-md-inline-flex" href="admin.html"><i class="bi bi-shield-lock"></i> Admin</a>
+        <a class="btn btn-ochre btn-sm" href="portal.html" aria-label="Student and Teacher Portal" title="Student and Teacher Portal">
+          <i class="bi bi-box-arrow-in-right"></i><span class="d-none d-sm-inline">Student &amp; Teacher Portal</span>
+        </a>
+        <button class="icon-btn nav-burger" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-label="Menu"><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="collapse border-top" id="mobileNav" style="background:var(--panel)">
+    <div class="container-fluid px-4 py-3 d-grid gap-2">
+      <a class="btn btn-line btn-sm justify-content-start" href="#notices">Notices</a>
+      <a class="btn btn-line btn-sm justify-content-start" href="#courses">Programmes</a>
+      <a class="btn btn-line btn-sm justify-content-start" href="#campus">Campus</a>
+      <a class="btn btn-line btn-sm justify-content-start" href="#portals">Portals</a>
+      <a class="btn btn-line btn-sm justify-content-start" href="admin.html">Admin Console</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker reveal">Admissions open · Autumn Term 2026</p>
+        <h1 class="display-xl reveal" data-d="1">Every learner,<br>on the <em>record</em>.</h1>
+        <p class="lead-copy mt-4 reveal" data-d="2">
+          Meridian Institute of Technology &amp; Management has kept a disciplined ledger of its
+          students since 1962 — attendance, marks, fees and notices, now running live across a
+          single connected system for students, teachers and the registrar's office.
+        </p>
+        <div class="hero-actions reveal" data-d="3">
+          <a class="btn btn-ink" href="portal.html">Enter the portal <i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-line" href="#courses">Browse programmes</a>
+        </div>
+        <div class="hero-meta reveal" data-d="4">
+          <div><strong class="tnum">1962</strong><span class="small-cap">Founded · Ashok Nagar, Pune</span></div>
+          <div><strong>A+</strong><span class="small-cap">NAAC accreditation cycle 4</span></div>
+          <div><strong class="tnum">42</strong><span class="small-cap">Recruiters this season</span></div>
+        </div>
+      </div>
+
+      <figure class="hero-figure reveal" data-d="2" style="margin:0">
+        <img src="https://images.pexels.com/photos/33591766/pexels-photo-33591766.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=1400"
+             alt="Meridian Institute courtyard and academic block">
+        <figcaption>Ashok Nagar Campus · Block C</figcaption>
+
+        <div class="hero-bulletin no-print">
+          <div class="tagline"><span class="live-dot"></span><span class="small-cap" style="letter-spacing:.16em">Live from the registrar</span></div>
+          <h4>Mid-semester II timetable published</h4>
+          <p>Semester 3 &amp; 5 · Examination Cell · Rooms 201–214</p>
+          <hr class="rule-h my-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="small-cap">Posted 09:15 IST</span>
+            <a href="#notices" class="small-cap" style="color:var(--accent)">All notices →</a>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- stats band -->
+  <div class="stat-band">
+    <div class="container-fluid px-0">
+      <div class="stat-row">
+        <div class="stat-cell reveal"><div class="stat-num tnum" data-count="4820">0</div><div class="stat-label">Students on roll</div></div>
+        <div class="stat-cell reveal" data-d="1"><div class="stat-num tnum" data-count="96.4" data-decimals="1" data-suffix="%">0</div><div class="stat-label">Average attendance</div></div>
+        <div class="stat-cell reveal" data-d="2"><div class="stat-num tnum" data-count="128">0</div><div class="stat-label">Faculty members</div></div>
+        <div class="stat-cell reveal" data-d="3"><div class="stat-num tnum" data-count="94" data-suffix="%">0</div><div class="stat-label">Placement rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTICE BOARD ================= -->
+<section class="section" id="notices">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="kicker">Notice board</p>
+        <h2 class="h-sec mb-2">Posted at the registrar's desk</h2>
+        <p>Circulars are stamped, dated and pushed to every portal the moment they are issued. This column updates itself.</p>
+      </div>
+      <div class="d-flex align-items-center gap-3 reveal" data-d="1">
+        <span class="d-inline-flex align-items-center gap-2 small-cap"><span class="live-dot"></span> Live</span>
+        <span class="small-cap tnum">Updated <span data-notice-stamp>—</span> IST</span>
+        <a class="btn btn-line btn-sm no-print" href="portal.html">View in portal</a>
+      </div>
+    </div>
+
+    <div class="bulletin reveal" data-d="1">
+      <div class="bulletin-row" style="grid-template-columns:88px 132px minmax(0,1fr) auto;background:var(--paper-2)">
+        <span class="small-cap">Date</span><span class="small-cap">Category</span>
+        <span class="small-cap">Circular</span><span class="small-cap no-print">Link</span>
+      </div>
+
+      <div data-notice-feed>
+        <div class="bulletin-row">
+          <div class="bulletin-date"><b class="tnum">12</b><span>Mar</span></div>
+          <div><span class="tag tag-acad">Academic</span></div>
+          <div>
+            <div class="bulletin-title">End-semester examination form filling begins for Semester 5</div>
+            <div class="bulletin-sub">Examination Cell · Last date 24 March · ₹450 per paper</div>
+          </div>
+          <div class="b-action no-print"><a class="btn btn-line btn-xs" href="portal.html">Open</a></div>
+        </div>
+
+        <div class="bulletin-row">
+          <div class="bulletin-date"><b class="tnum">11</b><span>Mar</span></div>
+          <div><span class="tag tag-event">Event</span></div>
+          <div>
+            <div class="bulletin-title">Meridian Tech Fair 2026 — project abstracts close Friday</div>
+            <div class="bulletin-sub">Innovation Cell · Main Auditorium · 10:00 AM</div>
+          </div>
+          <div class="b-action no-print"><a class="btn btn-line btn-xs" href="portal.html">Open</a></div>
+        </div>
+
+        <div class="bulletin-row">
+          <div class="bulletin-date"><b class="tnum">10</b><span>Mar</span></div>
+          <div><span class="tag tag-urgent">Urgent</span></div>
+          <div>
+            <div class="bulletin-title">Term 4 fee window extended to 18 March, late fee waived</div>
+            <div class="bulletin-sub">Accounts Office · Pay online from the student dashboard</div>
+          </div>
+          <div class="b-action no-print"><a class="btn btn-line btn-xs" href="portal.html">Open</a></div>
+        </div>
+
+        <div class="bulletin-row">
+          <div class="bulletin-date"><b class="tnum">08</b><span>Mar</span></div>
+          <div><span class="tag tag-admin">Admin</span></div>
+          <div>
+            <div class="bulletin-title">Library volumes due before the recess — renew online</div>
+            <div class="bulletin-sub">Central Library · 1,204 titles issued this week</div>
+          </div>
+          <div class="b-action no-print"><a class="btn btn-line btn-xs" href="portal.html">Open</a></div>
+        </div>
+
+        <div class="bulletin-row">
+          <div class="bulletin-date"><b class="tnum">06</b><span>Mar</span></div>
+          <div><span class="tag tag-event">Event</span></div>
+          <div>
+            <div class="bulletin-title">Annual sports meet trials — registrations at the physical education office</div>
+            <div class="bulletin-sub">Athletics Board · 07:00 AM, North Ground</div>
+          </div>
+          <div class="b-action no-print"><a class="btn btn-line btn-xs" href="portal.html">Open</a></div>
+        </div>
+      </div>
+
+      <div class="bulletin-foot">
+        <span class="tnum">Showing 5 of 128 circulars · Academic year 2025–26</span>
+        <a href="admin.html" class="small-cap no-print">Manage notices in Admin →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMMES ================= -->
+<section class="section pt-0" id="courses">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="kicker">Programmes of study</p>
+        <h2 class="h-sec mb-2">Six departments, one index</h2>
+        <p>Every programme carries its own credit structure, attendance rule and examination schedule — all tracked in the same ledger.</p>
+      </div>
+      <a class="btn btn-line btn-sm no-print reveal" data-d="1" href="admin.html">Manage in Admin <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="index-list reveal" data-d="1">
+      <a class="index-row" href="portal.html">
+        <span class="index-num">01</span>
+        <div><h3 class="index-title">B.Tech — Computer Science &amp; Engineering</h3>
+          <div class="index-meta"><span>4 years · 8 semesters</span><span>160 credits</span><span>Intake 180</span></div></div>
+        <p class="index-desc">Systems, machine learning and the new AI &amp; Data Lab opened this term.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+      <a class="index-row" href="portal.html">
+        <span class="index-num">02</span>
+        <div><h3 class="index-title">B.Tech — Electronics &amp; Communication</h3>
+          <div class="index-meta"><span>4 years · 8 semesters</span><span>156 credits</span><span>Intake 120</span></div></div>
+        <p class="index-desc">VLSI, embedded systems and signal processing with a fully equipped hardware floor.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+      <a class="index-row" href="portal.html">
+        <span class="index-num">03</span>
+        <div><h3 class="index-title">BBA — Business Administration</h3>
+          <div class="index-meta"><span>3 years · 6 semesters</span><span>120 credits</span><span>Intake 240</span></div></div>
+        <p class="index-desc">Finance, marketing and family-business management with a live consultancy studio.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+      <a class="index-row" href="portal.html">
+        <span class="index-num">04</span>
+        <div><h3 class="index-title">M.Sc — Data Science</h3>
+          <div class="index-meta"><span>2 years · 4 semesters</span><span>80 credits</span><span>Intake 60</span></div></div>
+        <p class="index-desc">Statistics, modelling and a dissertation carried out with industry partners.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+      <a class="index-row" href="portal.html">
+        <span class="index-num">05</span>
+        <div><h3 class="index-title">MBA — Postgraduate Management</h3>
+          <div class="index-meta"><span>2 years · 4 semesters</span><span>96 credits</span><span>Intake 120</span></div></div>
+        <p class="index-desc">Dual specialisation with a mandatory eight-week industry residency.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+      <a class="index-row" href="portal.html">
+        <span class="index-num">06</span>
+        <div><h3 class="index-title">Diploma — Computer Applications</h3>
+          <div class="index-meta"><span>1 year · 2 semesters</span><span>40 credits</span><span>Intake 90</span></div></div>
+        <p class="index-desc">Evening programme for working professionals, taught on a hybrid schedule.</p>
+        <i class="bi bi-arrow-right index-arrow"></i>
+      </a>
+    </div>
+
+    <div class="course-feature reveal" data-d="2">
+      <img src="https://images.pexels.com/photos/8199165/pexels-photo-8199165.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=1400"
+           alt="Students working in a Meridian classroom">
+      <div class="overlay">
+        <p class="kicker" style="color:#F0A24A">Featured · Department of Computer Science</p>
+        <h3 class="display-lg" style="font-size:clamp(1.5rem,3vw,2.4rem)">The AI &amp; Data Lab, inaugurated this term</h3>
+        <p>Forty-two GPU workstations, a seminar room and an open project bay — booked by the hour through the teacher portal, with attendance recorded at the door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMPUS ================= -->
+<section class="section pt-0" id="campus">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="grid-2 align-items-stretch">
+      <figure class="reveal" style="margin:0;border:1px solid var(--ink);position:relative;overflow:hidden">
+        <img src="https://images.pexels.com/photos/9489906/pexels-photo-9489906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=1400"
+             alt="Students studying in the central library" style="width:100%;height:clamp(240px,32vw,380px);object-fit:cover">
+        <figcaption class="position-absolute bottom-0 start-0 bg-dark text-light px-3 py-2" style="font-size:.66rem;letter-spacing:.16em;text-transform:uppercase">Central Library · 61,000 volumes</figcaption>
+      </figure>
+      <div class="reveal" data-d="1">
+        <div class="panel h-100 p-4 d-flex flex-column justify-content-between">
+          <div>
+            <p class="kicker kicker--ink">Campus &amp; student life</p>
+            <h2 class="h-sec">A working institution, not a brochure</h2>
+            <p class="lead-copy">Four academic blocks, a 900-seat auditorium, hostel residency for 1,400 students and a
+              placement cell that logged 42 recruiters last season. Everything a student needs —
+              attendance, marks, fees, ID card — is one login away.</p>
+          </div>
+          <ul class="list-unstyled mt-3 mb-0 d-grid gap-2">
+            <li class="d-flex gap-3 align-items-start"><i class="bi bi-check2-circle" style="color:var(--accent)"></i><span><b>Attendance below 75%</b> triggers an automatic caution notice to the guardian.</span></li>
+            <li class="d-flex gap-3 align-items-start"><i class="bi bi-check2-circle" style="color:var(--accent)"></i><span><b>Results published within 12 days</b> of the last paper, printable as a signed marksheet.</span></li>
+            <li class="d-flex gap-3 align-items-start"><i class="bi bi-check2-circle" style="color:var(--accent)"></i><span><b>Fees visible live</b> — instalments, dues and receipts on the student dashboard.</span></li>
+          </ul>
+          <div class="d-flex gap-2 mt-4 no-print">
+            <a class="btn btn-ink btn-sm" href="portal.html">Student portal</a>
+            <a class="btn btn-line btn-sm" href="admin.html">Registrar console</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTALS ================= -->
+<section class="section pt-0" id="portals">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="kicker">Three doors, one record</p>
+        <h2 class="h-sec mb-2">Choose your entrance</h2>
+        <p>The same data, viewed from three sides. Every screen below is wired to the next file in this template.</p>
+      </div>
+    </div>
+
+    <div class="gateway-grid">
+      <a class="gateway reveal" href="portal.html#student">
+        <i class="bi bi-person-badge g-icon"></i>
+        <h3>Student Portal</h3>
+        <p>ID card, attendance history, exam marksheet, fee ledger and notices — all printable.</p>
+        <span class="g-link">Sign in as student <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="gateway reveal" data-d="1" href="portal.html#teacher">
+        <i class="bi bi-journal-bookmark g-icon"></i>
+        <h3>Teacher Portal</h3>
+        <p>Daily attendance sheet, marks entry with auto-grading, and the weekly class routine.</p>
+        <span class="g-link">Sign in as teacher <i class="bi bi-arrow-right"></i></span>
+      </a>
+      <a class="gateway reveal" data-d="2" href="admin.html">
+        <i class="bi bi-graph-up-arrow g-icon"></i>
+        <h3>Admin Console</h3>
+        <p>Charts, records and forms for students, teachers, courses, attendance, results and fees.</p>
+        <span class="g-link">Open admin <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="brand-mark">M</span>
+          <span class="brand-name text-white">Meridian Institute<span class="brand-sub d-block" style="color:#8E887C">Technology &amp; Management</span></span>
+        </div>
+        <p class="footer-note">Ashok Nagar Campus, Survey No. 44,<br>Pune 411038, Maharashtra, India<br>Registrar's office · +91 20 4455 1962</p>
+      </div>
+      <div>
+        <h5>Institute</h5>
+        <a href="#campus">Campus &amp; facilities</a>
+        <a href="#courses">Programmes</a>
+        <a href="#notices">Notice board</a>
+        <a href="#portals">Accreditation</a>
+      </div>
+      <div>
+        <h5>Portals</h5>
+        <a href="portal.html">Student login</a>
+        <a href="portal.html#teacher">Teacher login</a>
+        <a href="admin.html">Admin console</a>
+        <a href="portal.html#student">Hostel &amp; transport</a>
+      </div>
+      <div>
+        <h5>Records</h5>
+        <a href="admin.html">Attendance register</a>
+        <a href="admin.html">Examination results</a>
+        <a href="admin.html">Fee collection</a>
+        <a href="admin.html">Circulars archive</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Meridian Institute of Technology &amp; Management · Affiliated to the State Technical University</span>
+      <span>Static UI template — HTML5 · CSS3 · Bootstrap 5 · Vanilla JS · Chart.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

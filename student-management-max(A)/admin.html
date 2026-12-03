@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Console — Meridian Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-theme-default="light">
+
+<!-- ================= ADMIN LOGIN ================= -->
+<div id="adminAuth" class="auth-shell">
+  <aside class="auth-aside">
+    <div>
+      <a class="brand mb-4 d-inline-flex" href="index.html">
+        <span class="brand-mark" style="border-color:#F6F1E7;color:#F6F1E7">M</span>
+        <span class="brand-name text-white">Meridian Admin
+          <span class="brand-sub d-block" style="color:#8E887C">Registrar's console</span></span>
+      </a>
+      <p class="kicker mt-4" style="color:#F0A24A">Restricted · staff only</p>
+      <h1>The whole <em style="color:#F0A24A;font-style:italic">ledger</em>, in one console.</h1>
+      <p style="color:#A8A296;max-width:44ch">Students, teachers, courses, attendance, results, fees and circulars —
+        every table in the institute, with charts on top.</p>
+      <ul>
+        <li><i class="bi bi-check2"></i> 8 management modules with live search and filters</li>
+        <li><i class="bi bi-check2"></i> Chart.js analytics for enrolment, attendance and fees</li>
+        <li><i class="bi bi-check2"></i> Modal forms ready to be wired to PHP + SQLite</li>
+      </ul>
+    </div>
+    <div class="position-relative">
+      <hr class="rule-h" style="background:rgba(255,255,255,.15)">
+      <p class="quote mb-3">“Nothing is entered twice, and nothing is entered twice without a date.”</p>
+      <div class="d-flex gap-4 small-cap" style="color:#8E887C"><span>Session 2025–26</span><span>v1.0 template</span></div>
+    </div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <p class="kicker mb-2">Admin access</p>
+          <h2 class="h-sec" style="font-size:1.9rem">Sign in to the console</h2>
+        </div>
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+
+      <form class="panel p-4" id="adminForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="aEmail">Administrator email</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input class="form-control" id="aEmail" type="email" value="registrar@meridian.edu" autocomplete="username"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="aPass">Password</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input class="form-control" id="aPass" type="password" value="admin123" autocomplete="current-password"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="aRole">Console scope</label>
+          <select class="form-select" id="aRole">
+            <option>Registrar — full access</option>
+            <option>Accounts — fees only</option>
+            <option>Examination cell — results only</option>
+          </select>
+        </div>
+        <button class="btn btn-ink w-100 justify-content-center" type="submit">Open console <i class="bi bi-arrow-right"></i></button>
+        <div class="demo-note"><b>Admin demo:</b> registrar@meridian.edu · admin123 — any value works in this static preview.</div>
+      </form>
+
+      <p class="small mt-4 mb-0" style="color:var(--muted)">
+        Not an administrator? <a href="portal.html" style="color:var(--accent);font-weight:600">Go to the student &amp; teacher portal →</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<!-- ================= ADMIN SHELL ================= -->
+<div id="adminShell" class="admin-shell d-none">
+  <div class="side-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="brand-mark" style="flex:0 0 38px">M</span>
+      <span class="brand-text">
+        <span class="brand-name d-block">Meridian Admin</span>
+        <span class="brand-sub">Registrar's console</span>
+      </span>
+    </div>
+
+    <div class="side-scroll">
+      <div class="side-group">Overview</div>
+      <button class="side-link active" data-view="dashboard" type="button"><i class="bi bi-speedometer2"></i><span>Dashboard</span></button>
+
+      <div class="side-group">People</div>
+      <button class="side-link" data-view="students" type="button"><i class="bi bi-people"></i><span>Students</span><span class="side-badge">4820</span></button>
+      <button class="side-link" data-view="teachers" type="button"><i class="bi bi-person-workspace"></i><span>Teachers</span><span class="side-badge">128</span></button>
+
+      <div class="side-group">Academics</div>
+      <button class="side-link" data-view="courses" type="button"><i class="bi bi-book"></i><span>Courses &amp; Subjects</span></button>
+      <button class="side-link" data-view="attendance" type="button"><i class="bi bi-clipboard-check"></i><span>Attendance</span></button>
+      <button class="side-link" data-view="results" type="button"><i class="bi bi-award"></i><span>Results</span></button>
+
+      <div class="side-group">Office</div>
+      <button class="side-link" data-view="fees" type="button"><i class="bi bi-cash-coin"></i><span>Fees</span><span class="side-badge">14</span></button>
+      <button class="side-link" data-view="notices" type="button"><i class="bi bi-megaphone"></i><span>Notices</span></button>
+
+      <div class="side-group">Account</div>
+      <button class="side-link" id="sideSignout" type="button"><i class="bi bi-box-arrow-left"></i><span>Sign out</span></button>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="d-flex align-items-center gap-2"><span class="live-dot"></span> SQLite bridge · not connected</div>
+      <div class="mt-1">Static template v1.0</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar no-print">
+      <button class="icon-btn" data-side-toggle type="button" aria-label="Toggle sidebar"><i class="bi bi-layout-sidebar"></i></button>
+      <div class="page-crumb">Admin / <b data-crumb>Dashboard</b></div>
+
+      <div class="search-bar top-search ms-2">
+        <i class="bi bi-search"></i>
+        <input class="form-control" placeholder="Search this module… (⌘K)" data-global-search>
+      </div>
+
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <span class="clock" id="adminClock">—</span>
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Switch theme"><i class="bi bi-moon-stars"></i></button>
+        <button class="icon-btn" data-toast="No new alerts · all modules healthy." type="button" aria-label="Alerts"><i class="bi bi-bell"></i></button>
+        <div class="user-pill">
+          <span class="avatar">RV</span>
+          <div class="d-none d-md-block"><b>Dr. R. K. Vaidya</b><span>Registrar</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="view-head">
+          <div>
+            <p class="kicker mb-2">Registrar's overview</p>
+            <h2>Institute at a glance</h2>
+            <p>Academic year 2025–26 · figures refresh as teachers submit their daily sheets.</p>
+          </div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-line btn-sm" data-toast="Report exported as CSV (demo)."><i class="bi bi-download"></i> Export</button>
+            <button class="btn btn-ink btn-sm" data-modal="student"><i class="bi bi-plus-lg"></i> Add student</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Total students <i class="bi bi-people"></i></div>
+            <div class="kpi-value" data-count="4820">0</div>
+            <div class="kpi-delta up"><i class="bi bi-arrow-up-right"></i> 3.1% vs last term</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Attendance today <i class="bi bi-clipboard-check"></i></div>
+            <div class="kpi-value" data-count="96.4" data-decimals="1" data-suffix="%">0</div>
+            <div class="kpi-delta up"><i class="bi bi-arrow-up-right"></i> 0.8 pts vs yesterday</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Fees collected · Term 4 <i class="bi bi-cash-coin"></i></div>
+            <div class="kpi-value">₹<span data-count="3.42" data-decimals="2">0</span> Cr</div>
+            <div class="kpi-delta down"><i class="bi bi-arrow-down-right"></i> 68% of ₹5.0 Cr target</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Faculty on roll <i class="bi bi-person-workspace"></i></div>
+            <div class="kpi-value" data-count="128">0</div>
+            <div class="kpi-delta up"><i class="bi bi-arrow-up-right"></i> 6 joining this term</div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Enrolment trend</h3><span class="small-cap">Students on roll · 2019 to 2026</span></div>
+              <span class="chip chip-p">+54% in 7 years</span>
+            </div>
+            <div class="panel-body"><div class="chart-box"><canvas id="chartEnrolment"></canvas></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Attendance today</h3><span class="small-cap">All periods · 12 March</span></div></div>
+            <div class="panel-body"><div class="chart-box"><canvas id="chartAttendance"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="chart-grid-3">
+          <div class="panel">
+            <div class="panel-head"><div><h3>Fee collection</h3><span class="small-cap">₹ lakh by month</span></div></div>
+            <div class="panel-body"><div class="chart-box sm"><canvas id="chartFees"></canvas></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Enrolment by department</h3><span class="small-cap">Head count</span></div></div>
+            <div class="panel-body"><div class="chart-box sm"><canvas id="chartDepartments"></canvas></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h3>Office activity</h3><span class="small-cap">Today</span></div>
+              <button class="btn btn-line btn-xs" data-toast="Full audit log opened (demo).">All</button></div>
+            <div class="panel-body py-2">
+              <div class="activity"><span class="dot"></span><div><time>09:14 · Examination cell</time>Mid-semester II timetable published to 4,820 students.</div></div>
+              <div class="activity"><span class="dot" style="background:var(--green)"></span><div><time>08:52 · Accounts</time>₹42,000 received — receipt RC-2026-0331 issued.</div></div>
+              <div class="activity"><span class="dot" style="background:var(--ink-2)"></span><div><time>08:41 · CSE department</time>Attendance sheet submitted for CS-301, section CSE-A.</div></div>
+              <div class="activity"><span class="dot" style="background:var(--red)"></span><div><time>08:20 · Class advisor</time>2 caution notices issued below 75% attendance.</div></div>
+              <div class="activity"><span class="dot"></span><div><time>07:58 · Library</time>1,204 volumes issued · 318 renewed overnight.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Recent fee transactions</h3><span class="small-cap">Last six entries in the accounts ledger</span></div>
+            <button class="btn btn-line btn-sm" data-view-jump="fees">Open fees module <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Receipt</th><th>Student</th><th>Description</th><th>Mode</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="tnum">RC-2026-0331</td><td><b>Aarav Deshpande</b> · MIT/24/1187</td><td>Instalment 2 · Tuition</td><td>UPI</td><td class="num tnum">₹42,000</td><td><span class="chip chip-paid">Cleared</span></td></tr>
+                <tr><td class="tnum">RC-2026-0330</td><td><b>Ishita Rao</b> · MIT/24/1192</td><td>Instalment 2 · Tuition</td><td>Net banking</td><td class="num tnum">₹42,000</td><td><span class="chip chip-paid">Cleared</span></td></tr>
+                <tr><td class="tnum">RC-2026-0329</td><td><b>Rohan Bhatt</b> · MIT/24/1224</td><td>Instalment 2 · Tuition</td><td>Cheque</td><td class="num tnum">₹42,000</td><td><span class="chip chip-part">In clearing</span></td></tr>
+                <tr><td class="tnum">RC-2026-0328</td><td><b>Meera Kulkarni</b> · MIT/24/1230</td><td>Hostel · Block D</td><td>Card</td><td class="num tnum">₹18,500</td><td><span class="chip chip-paid">Cleared</span></td></tr>
+                <tr><td class="tnum">RC-2026-0327</td><td><b>Aditya Nair</b> · MIT/24/1261</td><td>Transport · Route 4</td><td>UPI</td><td class="num tnum">₹9,250</td><td><span class="chip chip-due">Returned</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STUDENTS ============ -->
+      <section class="view" id="view-students">
+        <div class="view-head">
+          <div><p class="kicker mb-2">People</p><h2>Students</h2>
+            <p>4,820 on roll · showing <b data-result-count>0</b> records in this view.</p></div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-line btn-sm" data-toast="Student list exported (demo)."><i class="bi bi-file-earmark-spreadsheet"></i> Export</button>
+            <button class="btn btn-ink btn-sm" data-modal="student"><i class="bi bi-plus-lg"></i> Add student</button>
+          </div>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search name, roll, programme…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="regular" type="button">In good standing</button>
+              <button class="filter-chip" data-chip="dues" type="button">Fee dues</button>
+              <button class="filter-chip" data-chip="short" type="button">Short attendance</button>
+            </div>
+            <span class="small-cap">Sorted by roll number</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr>
+                <th>Roll no.</th><th>Student</th><th>Programme</th><th>Section</th>
+                <th>Attendance</th><th>Fee status</th><th>Guardian</th><th class="no-print" style="width:110px">Action</th>
+              </tr></thead>
+              <tbody id="studentsBody">
+                <tr data-row data-tag="regular"><td class="tnum">MIT/24/1187</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">AD</span><div><b>Aarav Deshpande</b><div class="small-cap">aarav.d@meridian.edu</div></div></div></td>
+                  <td>B.Tech CSE</td><td class="tnum">CSE-A</td><td class="num tnum">92%</td><td><span class="chip chip-due">₹24,000 due</span></td><td>Shilpa Deshpande</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student" data-row-name="Aarav Deshpande">Edit</button></td></tr>
+
+                <tr data-row data-tag="regular"><td class="tnum">MIT/24/1192</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">IR</span><div><b>Ishita Rao</b><div class="small-cap">ishita.r@meridian.edu</div></div></div></td>
+                  <td>B.Tech CSE</td><td class="tnum">CSE-A</td><td class="num tnum">97%</td><td><span class="chip chip-paid">Paid</span></td><td>Manoj Rao</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="short dues"><td class="tnum">MIT/24/1224</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">RB</span><div><b>Rohan Bhatt</b><div class="small-cap">rohan.b@meridian.edu</div></div></div></td>
+                  <td>B.Tech CSE</td><td class="tnum">CSE-B</td><td class="num tnum" style="color:var(--red)">71%</td><td><span class="chip chip-due">₹42,000 due</span></td><td>Nisha Bhatt</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="regular"><td class="tnum">MIT/24/1230</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">MK</span><div><b>Meera Kulkarni</b><div class="small-cap">meera.k@meridian.edu</div></div></div></td>
+                  <td>B.Tech ECE</td><td class="tnum">ECE-A</td><td class="num tnum">95%</td><td><span class="chip chip-paid">Paid</span></td><td>Suresh Kulkarni</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="regular"><td class="tnum">MIT/23/0914</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">ZA</span><div><b>Zoya Ansari</b><div class="small-cap">zoya.a@meridian.edu</div></div></div></td>
+                  <td>MBA</td><td class="tnum">MBA-2</td><td class="num tnum">90%</td><td><span class="chip chip-part">Part paid</span></td><td>Imran Ansari</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="short"><td class="tnum">MIT/24/1255</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">SQ</span><div><b>Sana Qureshi</b><div class="small-cap">sana.q@meridian.edu</div></div></div></td>
+                  <td>B.Tech CSE</td><td class="tnum">CSE-B</td><td class="num tnum" style="color:var(--accent)">74%</td><td><span class="chip chip-paid">Paid</span></td><td>Farhan Qureshi</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="regular"><td class="tnum">MIT/25/0447</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">DN</span><div><b>Dev Nambiar</b><div class="small-cap">dev.n@meridian.edu</div></div></div></td>
+                  <td>M.Sc Data Science</td><td class="tnum">DS-1</td><td class="num tnum">98%</td><td><span class="chip chip-paid">Paid</span></td><td>Lakshmi Nambiar</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="dues"><td class="tnum">MIT/23/0861</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">KV</span><div><b>Kunal Verma</b><div class="small-cap">kunal.v@meridian.edu</div></div></div></td>
+                  <td>BBA</td><td class="tnum">BBA-3</td><td class="num tnum">88%</td><td><span class="chip chip-due">₹18,500 due</span></td><td>Rekha Verma</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="regular"><td class="tnum">MIT/25/0512</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">TF</span><div><b>Tara Fernandes</b><div class="small-cap">tara.f@meridian.edu</div></div></div></td>
+                  <td>B.Arch</td><td class="tnum">ARCH-1</td><td class="num tnum">93%</td><td><span class="chip chip-paid">Paid</span></td><td>Joseph Fernandes</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+
+                <tr data-row data-tag="short dues"><td class="tnum">MIT/24/1203</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">KM</span><div><b>Kabir Menon</b><div class="small-cap">kabir.m@meridian.edu</div></div></div></td>
+                  <td>B.Tech CSE</td><td class="tnum">CSE-A</td><td class="num tnum" style="color:var(--red)">68%</td><td><span class="chip chip-due">₹42,000 due</span></td><td>Anil Menon</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-body border-top d-flex justify-content-between align-items-center no-print" data-empty style="display:none">
+            <span class="small-cap">No students match this filter.</span>
+            <button class="filter-chip" type="button" onclick="this.closest('[data-search-scope]').querySelector('[data-search]').value=''">Clear search</button>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum">Showing <b data-result-count>0</b> of 10 loaded records · 4,820 total</span>
+            <div class="d-flex gap-1">
+              <button class="filter-chip active" type="button">1</button>
+              <button class="filter-chip" type="button" data-toast="Page 2 loaded (demo).">2</button>
+              <button class="filter-chip" type="button" data-toast="Page 3 loaded (demo).">3</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TEACHERS ============ -->
+      <section class="view" id="view-teachers">
+        <div class="view-head">
+          <div><p class="kicker mb-2">People</p><h2>Teachers</h2>
+            <p>128 faculty across 7 departments · <b data-result-count>0</b> shown.</p></div>
+          <button class="btn btn-ink btn-sm" data-modal="teacher"><i class="bi bi-plus-lg"></i> Add teacher</button>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search name, staff ID, subject…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="cse" type="button">CSE</button>
+              <button class="filter-chip" data-chip="ece" type="button">ECE</button>
+              <button class="filter-chip" data-chip="mba" type="button">Management</button>
+            </div>
+            <span class="small-cap">Faculty register</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Staff ID</th><th>Name</th><th>Department</th><th>Subjects</th><th>Classes / wk</th><th>Contact</th><th class="no-print" style="width:110px">Action</th></tr></thead>
+              <tbody id="teachersBody">
+                <tr data-row data-tag="cse"><td class="tnum">MIT-T-042</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">NS</span><b>Dr. Nandita Sen</b></div></td>
+                  <td>Computer Science</td><td>CS-301, CS-303</td><td class="num tnum">18</td><td>n.sen@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="cse"><td class="tnum">MIT-T-017</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">AK</span><b>Prof. Amit Kulkarni</b></div></td>
+                  <td>Computer Science</td><td>CS-305, CS-401</td><td class="num tnum">16</td><td>a.kulkarni@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="cse"><td class="tnum">MIT-T-088</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">RI</span><b>Prof. Rhea Iyer</b></div></td>
+                  <td>Computer Science</td><td>CS-307, CS-409</td><td class="num tnum">14</td><td>r.iyer@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="ece"><td class="tnum">MIT-T-005</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">SD</span><b>Dr. Sameer Dixit</b></div></td>
+                  <td>Electronics &amp; Comm.</td><td>EC-201, EC-305</td><td class="num tnum">20</td><td>s.dixit@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="mba"><td class="tnum">MIT-T-061</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">PM</span><b>Dr. Priya Menon</b></div></td>
+                  <td>Management Studies</td><td>MB-104, MB-212</td><td class="num tnum">12</td><td>p.menon@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="cse"><td class="tnum">MIT-T-103</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">VG</span><b>Mr. Vikram Ghosh</b></div></td>
+                  <td>Computer Science</td><td>CS-3L1 laboratory</td><td class="num tnum">22</td><td>v.ghosh@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+                <tr data-row data-tag="ece"><td class="tnum">MIT-T-072</td>
+                  <td><div class="d-flex gap-2 align-items-center"><span class="avatar">HB</span><b>Dr. Hema Bhosale</b></div></td>
+                  <td>Electronics &amp; Comm.</td><td>EC-411, EC-213</td><td class="num tnum">15</td><td>h.bhosale@meridian.edu</td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum">Showing <b data-result-count>0</b> of 7 loaded records</span>
+            <span class="small-cap">Average load 16.7 periods / week</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COURSES ============ -->
+      <section class="view" id="view-courses">
+        <div class="view-head">
+          <div><p class="kicker mb-2">Academics</p><h2>Courses &amp; subjects</h2>
+            <p>6 programmes · 74 subjects · <b data-result-count>0</b> shown.</p></div>
+          <button class="btn btn-ink btn-sm" data-modal="course"><i class="bi bi-plus-lg"></i> Add course</button>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search code, title, department…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="ug" type="button">Undergraduate</button>
+              <button class="filter-chip" data-chip="pg" type="button">Postgraduate</button>
+              <button class="filter-chip" data-chip="diploma" type="button">Diploma</button>
+            </div>
+            <span class="small-cap">Credit structure 2025–26</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Code</th><th>Course / subject</th><th>Department</th><th>Credits</th><th>Faculty</th><th>Intake</th><th>Status</th><th class="no-print" style="width:110px">Action</th></tr></thead>
+              <tbody id="coursesBody">
+                <tr data-row data-tag="ug"><td class="tnum">CS-301</td><td><b>Data Structures &amp; Algorithms</b><div class="small-cap">Theory + tutorial · Semester 5</div></td><td>Computer Science</td><td class="num tnum">4</td><td>Dr. N. Sen</td><td class="tnum">180</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="ug"><td class="tnum">CS-303</td><td><b>Database Management Systems</b><div class="small-cap">Theory + laboratory · Semester 5</div></td><td>Computer Science</td><td class="num tnum">4</td><td>Dr. N. Sen</td><td class="tnum">180</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="ug"><td class="tnum">EC-305</td><td><b>Digital Signal Processing</b><div class="small-cap">Theory · Semester 5</div></td><td>Electronics &amp; Comm.</td><td class="num tnum">3</td><td>Dr. S. Dixit</td><td class="tnum">120</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="ug"><td class="tnum">BB-104</td><td><b>Principles of Marketing</b><div class="small-cap">Theory · Semester 2</div></td><td>Management Studies</td><td class="num tnum">3</td><td>Dr. P. Menon</td><td class="tnum">240</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="pg"><td class="tnum">DS-501</td><td><b>Statistical Learning</b><div class="small-cap">Theory · Semester 1</div></td><td>Data Science</td><td class="num tnum">4</td><td>Dr. A. Rane</td><td class="tnum">60</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="pg"><td class="tnum">MB-212</td><td><b>Financial Reporting &amp; Analysis</b><div class="small-cap">Theory · Semester 2</div></td><td>Management Studies</td><td class="num tnum">3</td><td>Dr. P. Menon</td><td class="tnum">120</td><td><span class="chip chip-p">Running</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="diploma"><td class="tnum">CA-110</td><td><b>Applied Web Programming</b><div class="small-cap">Practical · Term 2 (evening)</div></td><td>Computer Applications</td><td class="num tnum">6</td><td>Mr. V. Ghosh</td><td class="tnum">90</td><td><span class="chip chip-l">New</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+                <tr data-row data-tag="ug"><td class="tnum">CS-409</td><td><b>Machine Learning Systems</b><div class="small-cap">Theory + project · Semester 7</div></td><td>Computer Science</td><td class="num tnum">4</td><td>Prof. R. Iyer</td><td class="tnum">180</td><td><span class="chip chip-n">Archived</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum">Showing <b data-result-count>0</b> of 8 loaded subjects</span>
+            <span class="small-cap">Total credits on offer · 296</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ATTENDANCE ============ -->
+      <section class="view" id="view-attendance">
+        <div class="view-head">
+          <div><p class="kicker mb-2">Academics</p><h2>Attendance register</h2>
+            <p>Period-wise submission for 12 March 2026 · <b data-result-count>0</b> sessions.</p></div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-line btn-sm" data-toast="Register exported (demo)."><i class="bi bi-download"></i> Export</button>
+            <button class="btn btn-line btn-sm" data-toast="Reminders sent to 3 class advisors."><i class="bi bi-bell"></i> Send reminders</button>
+            <button class="btn btn-ink btn-sm" data-modal="attendance"><i class="bi bi-plus-lg"></i> Log exception</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Sessions submitted <i class="bi bi-check2-all"></i></div>
+            <div class="kpi-value" data-count="94">0</div><div class="kpi-delta up">of 98 scheduled</div></div>
+          <div class="kpi"><div class="kpi-label">Present today <i class="bi bi-person-check"></i></div>
+            <div class="kpi-value" data-count="4647">0</div><div class="kpi-delta up">96.4% of roll</div></div>
+          <div class="kpi"><div class="kpi-label">Absent <i class="bi bi-person-x"></i></div>
+            <div class="kpi-value" data-count="102">0</div><div class="kpi-delta down">2 caution notices</div></div>
+          <div class="kpi"><div class="kpi-label">Below 75% <i class="bi bi-exclamation-triangle"></i></div>
+            <div class="kpi-value" data-count="61">0</div><div class="kpi-delta down">students restricted</div></div>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search subject, faculty, room…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="submitted" type="button">Submitted</button>
+              <button class="filter-chip" data-chip="pending" type="button">Pending</button>
+              <button class="filter-chip" data-chip="low" type="button">Below 75%</button>
+            </div>
+            <span class="small-cap">Day sheet · Block C</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Period</th><th>Time</th><th>Subject</th><th>Section</th><th>Faculty</th><th>Present</th><th>Absent</th><th>%</th><th>Status</th></tr></thead>
+              <tbody id="attendanceBody">
+                <tr data-row data-tag="submitted"><td class="tnum">1</td><td class="tnum">09:00–09:50</td><td><b>CS-301 Data Structures</b></td><td class="tnum">CSE-A</td><td>Dr. N. Sen</td><td class="num tnum">58</td><td class="num tnum">4</td><td class="num tnum">93.5</td><td><span class="chip chip-p">Submitted</span></td></tr>
+                <tr data-row data-tag="submitted"><td class="tnum">1</td><td class="tnum">09:00–09:50</td><td><b>EC-305 Signal Processing</b></td><td class="tnum">ECE-A</td><td>Dr. S. Dixit</td><td class="num tnum">112</td><td class="num tnum">8</td><td class="num tnum">93.3</td><td><span class="chip chip-p">Submitted</span></td></tr>
+                <tr data-row data-tag="submitted low"><td class="tnum">2</td><td class="tnum">09:50–10:40</td><td><b>CS-303 Database Systems</b></td><td class="tnum">CSE-B</td><td>Dr. N. Sen</td><td class="num tnum">44</td><td class="num tnum">18</td><td class="num tnum" style="color:var(--red)">71.0</td><td><span class="chip chip-a">Below 75%</span></td></tr>
+                <tr data-row data-tag="submitted"><td class="tnum">3</td><td class="tnum">10:55–11:45</td><td><b>MA-201 Discrete Maths</b></td><td class="tnum">CSE-A</td><td>Dr. P. Bhatt</td><td class="num tnum">60</td><td class="num tnum">2</td><td class="num tnum">96.8</td><td><span class="chip chip-p">Submitted</span></td></tr>
+                <tr data-row data-tag="pending"><td class="tnum">3</td><td class="tnum">10:55–11:45</td><td><b>MB-212 Financial Reporting</b></td><td class="tnum">MBA-2</td><td>Dr. P. Menon</td><td class="num tnum">—</td><td class="num tnum">—</td><td class="num tnum">—</td><td><span class="chip chip-l">Pending</span></td></tr>
+                <tr data-row data-tag="submitted"><td class="tnum">4</td><td class="tnum">11:45–12:35</td><td><b>CS-3L1 Laboratory</b></td><td class="tnum">CSE-A</td><td>Mr. V. Ghosh</td><td class="num tnum">30</td><td class="num tnum">0</td><td class="num tnum">100.0</td><td><span class="chip chip-p">Submitted</span></td></tr>
+                <tr data-row data-tag="submitted low"><td class="tnum">4</td><td class="tnum">11:45–12:35</td><td><b>BB-104 Marketing</b></td><td class="tnum">BBA-3</td><td>Ms. T. Kher</td><td class="num tnum">178</td><td class="num tnum">62</td><td class="num tnum" style="color:var(--red)">74.2</td><td><span class="chip chip-a">Below 75%</span></td></tr>
+                <tr data-row data-tag="pending"><td class="tnum">5</td><td class="tnum">14:00–14:50</td><td><b>CS-409 Machine Learning</b></td><td class="tnum">CSE-B</td><td>Prof. R. Iyer</td><td class="num tnum">—</td><td class="num tnum">—</td><td class="num tnum">—</td><td><span class="chip chip-l">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum"><b data-result-count>0</b> sessions listed</span>
+            <span class="small-cap">Last sync · 12:36 IST</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="view" id="view-results">
+        <div class="view-head">
+          <div><p class="kicker mb-2">Academics</p><h2>Examination results</h2>
+            <p>End-semester 2026 · <b data-result-count>0</b> subject outcomes.</p></div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-line btn-sm" data-print="#resultSummary"><i class="bi bi-printer"></i> Print summary</button>
+            <button class="btn btn-line btn-sm" data-toast="Results published to 4,820 dashboards."><i class="bi bi-send"></i> Publish all</button>
+            <button class="btn btn-ink btn-sm" data-modal="results"><i class="bi bi-plus-lg"></i> Publish result</button>
+          </div>
+        </div>
+
+        <div class="panel print-area" id="resultSummary" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search subject or faculty…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="cse" type="button">CSE</button>
+              <button class="filter-chip" data-chip="ece" type="button">ECE</button>
+              <button class="filter-chip" data-chip="mba" type="button">Management</button>
+            </div>
+            <span class="small-cap">Controller of examinations</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Subject</th><th>Department</th><th>Appeared</th><th>Passed</th><th>Pass %</th><th>Average</th><th>Topper</th><th>Result</th></tr></thead>
+              <tbody id="resultsBody">
+                <tr data-row data-tag="cse"><td><b>CS-301 Data Structures</b></td><td>Computer Science</td><td class="num tnum">176</td><td class="num tnum">168</td><td class="num tnum">95.5</td><td class="num tnum">72.4</td><td>Ananya Iyer · 96</td><td><span class="chip chip-p">Declared</span></td></tr>
+                <tr data-row data-tag="cse"><td><b>CS-303 Database Systems</b></td><td>Computer Science</td><td class="num tnum">176</td><td class="num tnum">161</td><td class="num tnum">91.5</td><td class="num tnum">68.9</td><td>Aarav Deshpande · 94</td><td><span class="chip chip-p">Declared</span></td></tr>
+                <tr data-row data-tag="cse"><td><b>CS-305 Operating Systems</b></td><td>Computer Science</td><td class="num tnum">174</td><td class="num tnum">154</td><td class="num tnum">88.5</td><td class="num tnum">64.1</td><td>Sana Qureshi · 92</td><td><span class="chip chip-p">Declared</span></td></tr>
+                <tr data-row data-tag="ece"><td><b>EC-305 Signal Processing</b></td><td>Electronics &amp; Comm.</td><td class="num tnum">118</td><td class="num tnum">111</td><td class="num tnum">94.1</td><td class="num tnum">70.2</td><td>Meera Kulkarni · 95</td><td><span class="chip chip-p">Declared</span></td></tr>
+                <tr data-row data-tag="mba"><td><b>MB-212 Financial Reporting</b></td><td>Management Studies</td><td class="num tnum">118</td><td class="num tnum">114</td><td class="num tnum">96.6</td><td class="num tnum">74.8</td><td>Zoya Ansari · 97</td><td><span class="chip chip-l">Under review</span></td></tr>
+                <tr data-row data-tag="cse"><td><b>CS-3L1 Laboratory</b></td><td>Computer Science</td><td class="num tnum">176</td><td class="num tnum">176</td><td class="num tnum">100.0</td><td class="num tnum">88.3</td><td>Tara Fernandes · 100</td><td><span class="chip chip-p">Declared</span></td></tr>
+                <tr data-row data-tag="mba"><td><b>MB-104 Organisational Behaviour</b></td><td>Management Studies</td><td class="num tnum">120</td><td class="num tnum">110</td><td class="num tnum" style="color:var(--accent)">91.7</td><td class="num tnum">66.5</td><td>Kunal Verma · 93</td><td><span class="chip chip-l">Revaluation open</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum"><b data-result-count>0</b> outcomes listed · institute pass rate 93.8%</span>
+            <span class="small-cap">Signed · Controller of Examinations</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEES ============ -->
+      <section class="view" id="view-fees">
+        <div class="view-head">
+          <div><p class="kicker mb-2">Office</p><h2>Fee collection</h2>
+            <p>Term 4 outstanding ₹1.58 Cr · <b data-result-count>0</b> invoices listed.</p></div>
+          <div class="d-flex gap-2 no-print">
+            <button class="btn btn-line btn-sm" data-toast="Reminder SMS queued for 312 guardians."><i class="bi bi-chat-left-text"></i> Remind all</button>
+            <button class="btn btn-ink btn-sm" data-modal="fee"><i class="bi bi-plus-lg"></i> Record payment</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Collected · Term 4 <i class="bi bi-wallet2"></i></div>
+            <div class="kpi-value">₹<span data-count="3.42" data-decimals="2">0</span> Cr</div><div class="kpi-delta up">68% of target</div></div>
+          <div class="kpi"><div class="kpi-label">Outstanding <i class="bi bi-hourglass-split"></i></div>
+            <div class="kpi-value">₹<span data-count="1.58" data-decimals="2">0</span> Cr</div><div class="kpi-delta down">312 students</div></div>
+          <div class="kpi"><div class="kpi-label">Overdue &gt; 30 days <i class="bi bi-exclamation-diamond"></i></div>
+            <div class="kpi-value" data-count="47">0</div><div class="kpi-delta down">₹22.4 L exposed</div></div>
+          <div class="kpi"><div class="kpi-label">Receipts today <i class="bi bi-receipt"></i></div>
+            <div class="kpi-value" data-count="38">0</div><div class="kpi-delta up">₹9.6 L recorded</div></div>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search student, receipt, description…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="paid" type="button">Paid</button>
+              <button class="filter-chip" data-chip="due" type="button">Due</button>
+              <button class="filter-chip" data-chip="part" type="button">Part paid</button>
+            </div>
+            <span class="small-cap">Accounts ledger · INR</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Invoice</th><th>Student</th><th>Description</th><th>Due date</th><th>Amount</th><th>Received</th><th>Status</th><th class="no-print" style="width:110px">Action</th></tr></thead>
+              <tbody id="feesBody">
+                <tr data-row data-tag="paid"><td class="tnum">INV-2026-0331</td><td><b>Aarav Deshpande</b> · MIT/24/1187</td><td>Instalment 2 · Tuition</td><td class="tnum">10 Jan 2026</td><td class="num tnum">₹42,000</td><td class="num tnum">₹42,000</td><td><span class="chip chip-paid">Paid</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Receipt RC-2026-0331 opened.">Receipt</button></td></tr>
+                <tr data-row data-tag="due"><td class="tnum">INV-2026-0402</td><td><b>Kabir Menon</b> · MIT/24/1203</td><td>Instalment 3 · Tuition</td><td class="tnum">18 Mar 2026</td><td class="num tnum">₹42,000</td><td class="num tnum">₹0</td><td><span class="chip chip-due">Due</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Reminder sent to Anil Menon.">Remind</button></td></tr>
+                <tr data-row data-tag="due"><td class="tnum">INV-2026-0403</td><td><b>Rohan Bhatt</b> · MIT/24/1224</td><td>Instalment 3 · Tuition</td><td class="tnum">18 Mar 2026</td><td class="num tnum">₹42,000</td><td class="num tnum">₹0</td><td><span class="chip chip-due">Overdue</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Reminder sent to Nisha Bhatt.">Remind</button></td></tr>
+                <tr data-row data-tag="part"><td class="tnum">INV-2026-0388</td><td><b>Zoya Ansari</b> · MIT/23/0914</td><td>MBA tuition · instalment 2</td><td class="tnum">20 Mar 2026</td><td class="num tnum">₹55,000</td><td class="num tnum">₹30,000</td><td><span class="chip chip-part">Part paid</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-modal="fee">Record</button></td></tr>
+                <tr data-row data-tag="paid"><td class="tnum">INV-2026-0377</td><td><b>Meera Kulkarni</b> · MIT/24/1230</td><td>Hostel Block D · Term 3</td><td class="tnum">05 Jan 2026</td><td class="num tnum">₹18,500</td><td class="num tnum">₹18,500</td><td><span class="chip chip-paid">Paid</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Receipt opened.">Receipt</button></td></tr>
+                <tr data-row data-tag="due"><td class="tnum">INV-2026-0410</td><td><b>Kunal Verma</b> · MIT/23/0861</td><td>BBA tuition · instalment 3</td><td class="tnum">22 Mar 2026</td><td class="num tnum">₹18,500</td><td class="num tnum">₹0</td><td><span class="chip chip-due">Due</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Reminder sent to Rekha Verma.">Remind</button></td></tr>
+                <tr data-row data-tag="paid"><td class="tnum">INV-2026-0361</td><td><b>Dev Nambiar</b> · MIT/25/0447</td><td>M.Sc tuition · full year</td><td class="tnum">02 Feb 2026</td><td class="num tnum">₹96,000</td><td class="num tnum">₹96,000</td><td><span class="chip chip-paid">Paid</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Receipt opened.">Receipt</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum"><b data-result-count>0</b> invoices listed</span>
+            <span class="small-cap tnum">Listed total · ₹3,14,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOTICES ============ -->
+      <section class="view" id="view-notices">
+        <div class="view-head">
+          <div><p class="kicker mb-2">Office</p><h2>Notices &amp; circulars</h2>
+            <p>128 issued this year · <b data-result-count>0</b> listed.</p></div>
+          <button class="btn btn-ink btn-sm" data-modal="notice"><i class="bi bi-plus-lg"></i> New notice</button>
+        </div>
+
+        <div class="panel" data-search-scope>
+          <div class="panel-head">
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+              <div class="search-bar"><i class="bi bi-search"></i>
+                <input class="form-control" data-search placeholder="Search title or issuing office…"></div>
+              <button class="filter-chip active" data-chip="all" type="button">All</button>
+              <button class="filter-chip" data-chip="academic" type="button">Academic</button>
+              <button class="filter-chip" data-chip="event" type="button">Event</button>
+              <button class="filter-chip" data-chip="admin" type="button">Admin</button>
+            </div>
+            <span class="small-cap">Issued by the registrar</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table-ledger">
+              <thead><tr><th>Ref</th><th>Title</th><th>Category</th><th>Issued</th><th>Audience</th><th>Reads</th><th>Status</th><th class="no-print" style="width:130px">Action</th></tr></thead>
+              <tbody id="noticesBody">
+                <tr data-row data-tag="academic"><td class="tnum">NOT/2026/128</td><td><b>End-semester examination form filling begins</b><div class="small-cap">Examination Cell</div></td><td><span class="tag tag-acad">Academic</span></td><td class="tnum">12 Mar 2026</td><td>Sem 3 &amp; 5</td><td class="num tnum">3,914</td><td><span class="chip chip-p">Live</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice archived.">Archive</button></td></tr>
+                <tr data-row data-tag="event"><td class="tnum">NOT/2026/127</td><td><b>Meridian Tech Fair 2026 — abstracts close Friday</b><div class="small-cap">Innovation Cell</div></td><td><span class="tag tag-event">Event</span></td><td class="tnum">11 Mar 2026</td><td>All students</td><td class="num tnum">4,102</td><td><span class="chip chip-p">Live</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice archived.">Archive</button></td></tr>
+                <tr data-row data-tag="admin"><td class="tnum">NOT/2026/126</td><td><b>Term 4 fee window extended to 18 March</b><div class="small-cap">Accounts Office</div></td><td><span class="tag tag-urgent">Urgent</span></td><td class="tnum">10 Mar 2026</td><td>All students</td><td class="num tnum">4,655</td><td><span class="chip chip-p">Live</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice archived.">Archive</button></td></tr>
+                <tr data-row data-tag="admin"><td class="tnum">NOT/2026/125</td><td><b>Library volumes due before the recess</b><div class="small-cap">Central Library</div></td><td><span class="tag tag-admin">Admin</span></td><td class="tnum">08 Mar 2026</td><td>All members</td><td class="num tnum">2,780</td><td><span class="chip chip-p">Live</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice archived.">Archive</button></td></tr>
+                <tr data-row data-tag="event"><td class="tnum">NOT/2026/124</td><td><b>Annual sports meet trials — athletics board</b><div class="small-cap">Athletics Board</div></td><td><span class="tag tag-event">Event</span></td><td class="tnum">06 Mar 2026</td><td>All students</td><td class="num tnum">3,341</td><td><span class="chip chip-l">Scheduled</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice archived.">Archive</button></td></tr>
+                <tr data-row data-tag="academic"><td class="tnum">NOT/2026/123</td><td><b>Mid-semester II timetable published</b><div class="small-cap">Examination Cell</div></td><td><span class="tag tag-acad">Academic</span></td><td class="tnum">04 Mar 2026</td><td>Sem 1 &amp; 3</td><td class="num tnum">4,820</td><td><span class="chip chip-n">Archived</span></td>
+                  <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button> <button class="btn btn-line btn-xs" data-toast="Notice restored.">Restore</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head border-top" style="border-bottom:0">
+            <span class="small-cap tnum"><b data-result-count>0</b> notices listed</span>
+            <span class="small-cap">Average read rate · 84%</span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /admin-content -->
+  </div><!-- /main -->
+</div><!-- /admin-shell -->
+
+<!-- ================= MODAL FORM ================= -->
+<div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:var(--panel);border:1px solid var(--rule);border-radius:2px;border-top:3px solid var(--accent)">
+      <div class="modal-header border-bottom" style="border-color:var(--rule)!important">
+        <div><h3 class="modal-title fs-6 mb-0" id="formTitle">Add record</h3>
+          <span class="small-cap" id="formSub">Registrar's entry form</span></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="entityForm">
+        <div class="modal-body d-grid gap-3" id="formFields"></div>
+        <div class="modal-footer border-top" style="border-color:var(--rule)!important">
+          <button type="button" class="btn btn-line btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-ink btn-sm"><i class="bi bi-check2"></i> Save record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/script.js"></script>
+<script>
+(function () {
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const { toast } = window.MITM;
+
+  /* ---------------- login ---------------- */
+  $('#adminForm').addEventListener('submit', e => {
+    e.preventDefault();
+    $('#adminAuth').classList.add('d-none');
+    $('#adminShell').classList.remove('d-none');
+    window.scrollTo(0, 0);
+    buildCharts();
+    toast('Signed in as Dr. R. K. Vaidya · Registrar (full access)');
+  });
+  $('#sideSignout').addEventListener('click', () => {
+    $('#adminShell').classList.add('d-none');
+    $('#adminAuth').classList.remove('d-none');
+    window.scrollTo(0, 0);
+    toast('Console locked.');
+  });
+  $('[data-view-jump]')?.addEventListener('click', e => {
+    const target = e.currentTarget.dataset.viewJump;
+    $(`.side-link[data-view="${target}"]`)?.click();
+  });
+
+  /* ---------------- clock ---------------- */
+  const tick = () => {
+    const el = $('#adminClock'); if (!el) return;
+    const d = new Date();
+    el.textContent = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + ' · ' +
+                     d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* ---------------- global search → routes to a module ---------------- */
+  $('[data-global-search]')?.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const q = e.target.value.trim().toLowerCase(); if (!q) return;
+    const map = { student:'students', teacher:'teachers', course:'courses', subject:'courses',
+      attendance:'attendance', result:'results', fee:'fees', notice:'notices', dashboard:'dashboard' };
+    const key = Object.keys(map).find(k => q.includes(k)) || 'students';
+    $(`.side-link[data-view="${key}"]`)?.click();
+    const scope = $('#view-' + key + ' [data-search]');
+    if (scope) { scope.value = e.target.value; scope.dispatchEvent(new Event('input')); scope.focus(); }
+    e.target.value = '';
+  });
+
+  /* ---------------- charts ---------------- */
+  const charts = [];
+  const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  function buildCharts() {
+    if (charts.length || typeof Chart === 'undefined') return;
+    Chart.defaults.font.family = 'Archivo, sans-serif';
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = v('--muted');
+
+    const grid = { color: v('--rule') };
+    const ticks = { color: v('--muted'), font: { size: 10 } };
+
+    charts.push(new Chart($('#chartEnrolment'), {
+      type: 'line',
+      data: {
+        labels: ['2019','2020','2021','2022','2023','2024','2025','2026'],
+        datasets: [{
+          label: 'Students on roll',
+          data: [3120, 3340, 3610, 3880, 4150, 4460, 4650, 4820],
+          borderColor: v('--accent'), backgroundColor: v('--accent-soft'),
+          fill: true, tension: .35, borderWidth: 2,
+          pointRadius: 3, pointBackgroundColor: v('--panel'), pointBorderColor: v('--accent'), pointBorderWidth: 2
+        }]
+      },
+      options: {
+        maintainAspectRatio: false, plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false }, ticks }, y: { grid, ticks, beginAtZero: false, suggestedMin: 2800 } }
+      }
+    }));
+
+    charts.push(new Chart($('#chartAttendance'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Present','Absent','Late'],
+        datasets: [{ data: [96.4, 2.1, 1.5],
+          backgroundColor: [v('--green'), v('--red'), v('--accent')],
+          borderColor: v('--panel'), borderWidth: 3, hoverOffset: 8 }]
+      },
+      options: {
+        maintainAspectRatio: false, cutout: '66%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: v('--ink-2'), boxWidth: 10, padding: 14, font: { size: 11 } } },
+          tooltip: { callbacks: { label: c => ' ' + c.label + ': ' + c.parsed + '%' } }
+        }
+      }
+    }));
+
+    charts.push(new Chart($('#chartFees'), {
+      type: 'bar',
+      data: {
+        labels: ['Oct','Nov','Dec','Jan','Feb','Mar'],
+        datasets: [{ label: '₹ lakh', data: [42, 38, 51, 44, 63, 72],
+          backgroundColor: v('--ink'), borderRadius: 1, barPercentage: .62,
+          hoverBackgroundColor: v('--accent') }]
+      },
+      options: {
+        maintainAspectRatio: false, plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false }, ticks }, y: { grid, ticks, beginAtZero: true } }
+      }
+    }));
+
+    charts.push(new Chart($('#chartDepartments'), {
+      type: 'bar',
+      data: {
+        labels: ['CSE','BBA','ECE','MBA','Diploma','M.Sc'],
+        datasets: [{ label: 'Students', data: [1340, 1040, 820, 560, 720, 340],
+          backgroundColor: [v('--accent'), v('--ink'), v('--ink-2'), v('--green'), v('--gold'), v('--muted')],
+          borderRadius: 1, barPercentage: .7 }]
+      },
+      options: {
+        indexAxis: 'y', maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { grid, ticks, beginAtZero: true }, y: { grid: { display: false }, ticks } }
+      }
+    }));
+  }
+
+  window.__mitmRedrawCharts = function () {
+    if (!charts.length) return;
+    charts.forEach(c => c.destroy());
+    charts.length = 0;
+    buildCharts();
+  };
+  window.__mitmResizeCharts = function () {
+    if (typeof Chart === 'undefined') return;
+    requestAnimationFrame(() => charts.forEach(c => c.resize()));
+  };
+
+  /* ---------------- dynamic modal forms ---------------- */
+  const CONFIG = {
+    student: {
+      title: 'Add student', sub: 'People · new enrolment record', table: '#studentsBody',
+      fields: [
+        { k:'name', l:'Full name', t:'text', ph:'e.g. Aarav Deshpande' },
+        { k:'roll', l:'Roll number', t:'text', ph:'MIT/26/0001' },
+        { k:'prog', l:'Programme', t:'select', o:['B.Tech CSE','B.Tech ECE','BBA','MBA','M.Sc Data Science','B.Arch'] },
+        { k:'section', l:'Section', t:'text', ph:'CSE-A' },
+        { k:'email', l:'Institute email', t:'email', ph:'name@meridian.edu' },
+        { k:'guardian', l:'Guardian name', t:'text', ph:'Contact person' }
+      ],
+      row: d => `<td class="tnum">${d.roll || 'MIT/26/0001'}</td>
+        <td><div class="d-flex gap-2 align-items-center"><span class="avatar">${(d.name||'New Student').split(' ').map(w=>w[0]).slice(0,2).join('')}</span>
+        <div><b>${d.name || 'New student'}</b><div class="small-cap">${d.email || 'name@meridian.edu'}</div></div></div></td>
+        <td>${d.prog || 'B.Tech CSE'}</td><td class="tnum">${d.section || '—'}</td>
+        <td class="num tnum">—</td><td><span class="chip chip-l">Awaiting fees</span></td><td>${d.guardian || '—'}</td>
+        <td class="no-print"><button class="btn btn-line btn-xs" data-modal="student">Edit</button></td>`
+    },
+    teacher: {
+      title: 'Add teacher', sub: 'People · faculty register entry', table: '#teachersBody',
+      fields: [
+        { k:'name', l:'Full name', t:'text', ph:'e.g. Dr. Nandita Sen' },
+        { k:'sid', l:'Staff ID', t:'text', ph:'MIT-T-128' },
+        { k:'dept', l:'Department', t:'select', o:['Computer Science','Electronics & Comm.','Management Studies','Mathematics','Applied Sciences','Architecture'] },
+        { k:'subjects', l:'Subjects assigned', t:'text', ph:'CS-301, CS-303' },
+        { k:'email', l:'Institute email', t:'email', ph:'name@meridian.edu' }
+      ],
+      row: d => `<td class="tnum">${d.sid || 'MIT-T-128'}</td>
+        <td><div class="d-flex gap-2 align-items-center"><span class="avatar">${(d.name||'New Faculty').split(' ').map(w=>w[0]).slice(0,2).join('')}</span><b>${d.name || 'New faculty'}</b></div></td>
+        <td>${d.dept || 'Computer Science'}</td><td>${d.subjects || '—'}</td><td class="num tnum">—</td>
+        <td>${d.email || '—'}</td>
+        <td class="no-print"><button class="btn btn-line btn-xs" data-modal="teacher">Edit</button></td>`
+    },
+    course: {
+      title: 'Add course', sub: 'Academics · subject entry', table: '#coursesBody',
+      fields: [
+        { k:'code', l:'Subject code', t:'text', ph:'CS-411' },
+        { k:'title', l:'Subject title', t:'text', ph:'Advanced Algorithms' },
+        { k:'dept', l:'Department', t:'select', o:['Computer Science','Electronics & Comm.','Management Studies','Data Science','Computer Applications'] },
+        { k:'credits', l:'Credits', t:'number', ph:'4' },
+        { k:'faculty', l:'Faculty member', t:'text', ph:'Dr. N. Sen' },
+        { k:'intake', l:'Intake', t:'number', ph:'180' }
+      ],
+      row: d => `<td class="tnum">${d.code || 'CS-411'}</td>
+        <td><b>${d.title || 'New subject'}</b><div class="small-cap">Added by the registrar</div></td>
+        <td>${d.dept || 'Computer Science'}</td><td class="num tnum">${d.credits || '3'}</td>
+        <td>${d.faculty || '—'}</td><td class="tnum">${d.intake || '—'}</td>
+        <td><span class="chip chip-l">New</span></td>
+        <td class="no-print"><button class="btn btn-line btn-xs" data-modal="course">Edit</button></td>`
+    },
+    fee: {
+      title: 'Record payment', sub: 'Office · accounts ledger entry', table: '#feesBody',
+      fields: [
+        { k:'student', l:'Student', t:'text', ph:'Name · roll number' },
+        { k:'desc', l:'Description', t:'select', o:['Instalment 3 · Tuition','Hostel Block D','Transport · Route 4','Examination form','Laboratory fee'] },
+        { k:'due', l:'Due date', t:'date' },
+        { k:'amount', l:'Amount (INR)', t:'number', ph:'42000' },
+        { k:'mode', l:'Mode', t:'select', o:['UPI','Net banking','Card','Cheque','Cash'] }
+      ],
+      row: d => `<td class="tnum">INV-2026-0${Math.floor(Math.random()*900+100)}</td>
+        <td><b>${d.student || 'New student'}</b></td><td>${d.desc || 'Instalment 3 · Tuition'}</td>
+        <td class="tnum">${d.due || '—'}</td><td class="num tnum">₹${(d.amount||'42000').replace(/\B(?=(\d{3})+(?!\d))/g,',')}</td>
+        <td class="num tnum">₹${(d.amount||'42000').replace(/\B(?=(\d{3})+(?!\d))/g,',')}</td>
+        <td><span class="chip chip-paid">Paid · ${d.mode || 'UPI'}</span></td>
+        <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Receipt opened.">Receipt</button></td>`
+    },
+    attendance: {
+      title: 'Log attendance exception', sub: 'Academics · period entry', table: '#attendanceBody',
+      fields: [
+        { k:'date', l:'Date', t:'date' },
+        { k:'period', l:'Period', t:'select', o:['1 · 09:00–09:50','2 · 09:50–10:40','3 · 10:55–11:45','4 · 11:45–12:35','5 · 14:00–14:50','6 · 14:50–15:40'] },
+        { k:'subject', l:'Subject', t:'text', ph:'CS-301 Data Structures' },
+        { k:'section', l:'Section', t:'text', ph:'CSE-A' },
+        { k:'faculty', l:'Faculty member', t:'text', ph:'Dr. N. Sen' },
+        { k:'present', l:'Present count', t:'number', ph:'58' },
+        { k:'absent', l:'Absent count', t:'number', ph:'4' },
+        { k:'status', l:'Status', t:'select', o:['Submitted','Pending','Below 75%'] }
+      ],
+      row: d => {
+        const p = +(d.present || 0), a = +(d.absent || 0), t = p + a;
+        const pct = t ? ((p / t) * 100).toFixed(1) : '0.0';
+        const low = t && p / t < 0.75;
+        const chip = d.status === 'Pending' ? 'chip-l">Pending' : low ? 'chip-a">Below 75%' : 'chip-p">Submitted';
+        return `<td class="tnum">${(d.period || '1 · 09:00–09:50').split(' · ')[0]}</td>
+          <td class="tnum">${(d.period || '1 · 09:00–09:50').split(' · ')[1] || '09:00–09:50'}</td>
+          <td><b>${d.subject || 'New session'}</b></td><td class="tnum">${d.section || '—'}</td>
+          <td>${d.faculty || '—'}</td><td class="num tnum">${d.present || '—'}</td>
+          <td class="num tnum">${d.absent || '—'}</td>
+          <td class="num tnum" ${low ? 'style="color:var(--red)"' : ''}>${pct}</td>
+          <td><span class="chip ${chip}</span></td>`;
+      }
+    },
+    results: {
+      title: 'Publish result', sub: 'Academics · examination outcome', table: '#resultsBody',
+      fields: [
+        { k:'subject', l:'Subject', t:'text', ph:'CS-411 Advanced Algorithms' },
+        { k:'dept', l:'Department', t:'select', o:['Computer Science','Electronics & Comm.','Management Studies','Data Science'] },
+        { k:'appeared', l:'Candidates appeared', t:'number', ph:'176' },
+        { k:'passed', l:'Candidates passed', t:'number', ph:'168' },
+        { k:'avg', l:'Average score', t:'number', ph:'72' },
+        { k:'topper', l:'Topper', t:'text', ph:'Name · score' }
+      ],
+      row: d => {
+        const ap = +(d.appeared || 0), pa = +(d.passed || 0);
+        const rate = ap ? ((pa / ap) * 100).toFixed(1) : '0.0';
+        const ok = ap && pa / ap >= 0.75;
+        return `<td><b>${d.subject || 'New subject'}</b></td><td>${d.dept || 'Computer Science'}</td>
+          <td class="num tnum">${d.appeared || '—'}</td><td class="num tnum">${d.passed || '—'}</td>
+          <td class="num tnum" ${ok ? '' : 'style="color:var(--accent)"'}>${rate}</td>
+          <td class="num tnum">${d.avg || '—'}</td><td>${d.topper || '—'}</td>
+          <td><span class="chip chip-l">Under review</span></td>`;
+      }
+    },
+    notice: {
+      title: 'Publish notice', sub: 'Office · circular to all portals', table: '#noticesBody',
+      fields: [
+        { k:'title', l:'Notice title', t:'text', ph:'e.g. Examination time table published' },
+        { k:'cat', l:'Category', t:'select', o:['Academic','Event','Admin','Urgent'] },
+        { k:'office', l:'Issuing office', t:'text', ph:'Examination Cell' },
+        { k:'audience', l:'Audience', t:'select', o:['All students','Sem 3 & 5','Faculty only','All members'] },
+        { k:'body', l:'Body', t:'textarea', ph:'Circular text…' }
+      ],
+      row: d => `<td class="tnum">NOT/2026/129</td>
+        <td><b>${d.title || 'New notice'}</b><div class="small-cap">${d.office || 'Registrar'}</div></td>
+        <td><span class="tag ${d.cat === 'Event' ? 'tag-event' : d.cat === 'Urgent' ? 'tag-urgent' : d.cat === 'Admin' ? 'tag-admin' : 'tag-acad'}">${d.cat || 'Academic'}</span></td>
+        <td class="tnum">Today</td><td>${d.audience || 'All students'}</td><td class="num tnum">0</td>
+        <td><span class="chip chip-l">Draft</span></td>
+        <td class="no-print"><button class="btn btn-line btn-xs" data-toast="Notice opened (demo).">View</button>
+          <button class="btn btn-line btn-xs" data-toast="Notice published to all portals.">Publish</button></td>`
+    }
+  };
+
+  let activeKey = 'student';
+  const modalEl = $('#formModal');
+  const bsModal = new bootstrap.Modal(modalEl);
+
+  function openForm(key, rowName) {
+    const cfg = CONFIG[key]; if (!cfg) return;
+    activeKey = key;
+    $('#formTitle').textContent = rowName ? 'Edit · ' + rowName : cfg.title;
+    $('#formSub').textContent = cfg.sub;
+    $('#formFields').innerHTML = cfg.fields.map(f => {
+      const id = 'f_' + f.k;
+      if (f.t === 'select') return `<div><label class="form-label" for="${id}">${f.l}</label>
+        <select class="form-select" id="${id}" data-k="${f.k}">${f.o.map(o => `<option>${o}</option>`).join('')}</select></div>`;
+      if (f.t === 'textarea') return `<div><label class="form-label" for="${id}">${f.l}</label>
+        <textarea class="form-control" id="${id}" rows="3" placeholder="${f.ph||''}" data-k="${f.k}"></textarea></div>`;
+      return `<div><label class="form-label" for="${id}">${f.l}</label>
+        <input class="form-control" id="${id}" type="${f.t}" placeholder="${f.ph||''}" data-k="${f.k}"></div>`;
+    }).join('');
+    bsModal.show();
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-modal]');
+    if (btn) { e.preventDefault(); openForm(btn.dataset.modal, btn.dataset.rowName); }
+  });
+
+  $('#entityForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const values = {};
+    $$('#formFields [data-k]').forEach(el => values[el.dataset.k] = el.value.trim());
+    const cfg = CONFIG[activeKey];
+    const tbody = $(cfg.table);
+    if (tbody) {
+      const tr = document.createElement('tr');
+      tr.dataset.row = 'true';
+      tr.dataset.tag = 'all';
+      tr.innerHTML = cfg.row(values);
+      tbody.prepend(tr);
+    }
+    bsModal.hide();
+    toast(`${cfg.title.replace('Add ', '').replace('Publish ', '').replace('Record ', '')} saved — row added to the table (demo only).`);
+    // reset the module filters so the freshly written row is visible
+    const scope = tbody?.closest('[data-search-scope]');
+    if (scope) {
+      const allChip = scope.querySelector('[data-chip="all"]');
+      if (allChip) allChip.click();
+      const input = scope.querySelector('[data-search]');
+      if (input) { input.value = ''; input.dispatchEvent(new Event('input')); }
+    }
+  });
+
+  /* print triggers are bound centrally by assets/js/script.js */
+})();
+</script>
+</body>
+</html>
